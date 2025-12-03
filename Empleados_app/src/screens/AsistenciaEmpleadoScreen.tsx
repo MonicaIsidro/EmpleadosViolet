@@ -24,34 +24,44 @@ export const AsistenciaEmpleadoScreen = ({ route }: Props) => {
         <View style={style.root}>
             {isLoading ? (
                 <View style={style.containerLoading}>
-                    <ActivityIndicator size="large" color="#4A90E2" />
+                    <ActivityIndicator size="large" color="#3B82F6" />
                 </View>
             ) : (
                 <ScrollView style={style.content}>
                     <View style={style.filterContainer}>
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Inicio"
-                            value={fechaInicio}
-                            onChangeText={setFechaInicio}
-                        />
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Fin"
-                            value={fechaFin}
-                            onChangeText={setFechaFin}
-                        />
+                        <View style={style.dateInputRow}>
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaInicio}
+                                onChangeText={setFechaInicio}
+                            />
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaFin}
+                                onChangeText={setFechaFin}
+                            />
+                        </View>
                         <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                            <Text style={style.btnBuscarText}>Buscar</Text>
+                            <Text style={style.btnBuscarText}>Ver Asistencias</Text>
                         </TouchableOpacity>
                     </View>
 
                     {data && (
                         <View style={style.dataContainer}>
-                            <View style={style.card}>
-                                <View style={style.row}>
-                                    <Text style={style.label}>Total Asistencias:</Text>
-                                    <Text style={style.value}>{data.total_asistencias}</Text>
+                            <View style={style.mainCard}>
+                                <View style={style.cardContent}>
+                                    <View style={style.iconCircle}>
+                                        <Text style={style.icon}>✓</Text>
+                                    </View>
+                                    <Text style={style.totalLabel}>Total de Asistencias</Text>
+                                    <Text style={style.totalValue}>{data.total_asistencias}</Text>
+                                    <View style={style.subtext}>
+                                        <Text style={style.subtextValue}>registros en el período</Text>
+                                    </View>
                                 </View>
                             </View>
                         </View>
@@ -65,64 +75,125 @@ export const AsistenciaEmpleadoScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: "#0F172A",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: "#0F172A",
     },
     content: {
         flex: 1,
-        padding: 15,
+        paddingHorizontal: 14,
+        paddingTop: 12,
     },
     filterContainer: {
         marginBottom: 20,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: "#334155",
+    },
+    dateInputRow: {
+        flexDirection: "row",
+        gap: 10,
+        marginBottom: 12,
+    },
+    inputHalf: {
+        flex: 1,
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: "#0F172A",
         borderRadius: 8,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: "#DDD",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderWidth: 2,
+        borderColor: "#475569",
+        color: "#E2E8F0",
+        fontSize: 13,
+        fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#4A90E2",
-        borderRadius: 8,
-        paddingVertical: 12,
+        backgroundColor: "#8B5CF6",
+        borderRadius: 10,
+        paddingVertical: 13,
         alignItems: "center",
+        shadowColor: '#8B5CF6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+        elevation: 5,
     },
     btnBuscarText: {
         color: "white",
-        fontWeight: "bold",
-        fontSize: 16,
+        fontWeight: "700",
+        fontSize: 14,
+        letterSpacing: 0.5,
     },
     dataContainer: {
-        gap: 10,
+        marginBottom: 16,
     },
-    card: {
-        backgroundColor: "white",
-        borderRadius: 8,
-        padding: 15,
-        marginBottom: 10,
-    },
-    label: {
-        fontSize: 14,
-        color: "#666",
-    },
-    value: {
-        fontSize: 16,
-        fontWeight: "bold",
-        color: "#333",
-    },
-    row: {
-        flexDirection: "row",
-        justifyContent: "space-between",
+    mainCard: {
+        backgroundColor: "#1E293B",
+        borderRadius: 14,
+        paddingVertical: 28,
+        paddingHorizontal: 20,
+        marginBottom: 12,
+        borderWidth: 2,
+        borderColor: "#8B5CF6",
+        shadowColor: '#8B5CF6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
         alignItems: "center",
-        paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+    },
+    cardContent: {
+        alignItems: "center",
+        width: "100%",
+    },
+    iconCircle: {
+        width: 70,
+        height: 70,
+        borderRadius: 35,
+        backgroundColor: "#8B5CF6",
+        justifyContent: "center",
+        alignItems: "center",
+        marginBottom: 16,
+        shadowColor: '#8B5CF6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.5,
+        shadowRadius: 8,
+        elevation: 5,
+    },
+    icon: {
+        fontSize: 38,
+        fontWeight: "900",
+        color: "white",
+    },
+    totalLabel: {
+        fontSize: 14,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 10,
+        textTransform: "uppercase",
+        letterSpacing: 1,
+    },
+    totalValue: {
+        fontSize: 42,
+        fontWeight: "900",
+        color: "#8B5CF6",
+        marginBottom: 12,
+    },
+    subtext: {
+        marginTop: 8,
+    },
+    subtextValue: {
+        fontSize: 12,
+        color: "#64748B",
+        fontWeight: "500",
+        fontStyle: "italic",
     },
 });

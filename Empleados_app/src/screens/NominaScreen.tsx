@@ -24,42 +24,52 @@ export const NominaScreen = ({ route }: Props) => {
         <View style={style.root}>
             {isLoading ? (
                 <View style={style.containerLoading}>
-                    <ActivityIndicator size="large" color="#4A90E2" />
+                    <ActivityIndicator size="large" color="#7C3AED" />
                 </View>
             ) : (
                 <ScrollView style={style.content}>
                     <View style={style.filterContainer}>
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Inicio"
-                            value={fechaInicio}
-                            onChangeText={setFechaInicio}
-                        />
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Fin"
-                            value={fechaFin}
-                            onChangeText={setFechaFin}
-                        />
+                        <View style={style.dateInputRow}>
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaInicio}
+                                onChangeText={setFechaInicio}
+                            />
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaFin}
+                                onChangeText={setFechaFin}
+                            />
+                        </View>
                         <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                            <Text style={style.btnBuscarText}>Buscar</Text>
+                            <Text style={style.btnBuscarText}>Consultar Nómina</Text>
                         </TouchableOpacity>
                     </View>
 
                     {data && (
                         <View style={style.dataContainer}>
-                            <View style={style.card}>
-                                <View style={style.row}>
-                                    <Text style={style.label}>Días Trabajados:</Text>
-                                    <Text style={style.value}>{data.diasTrabajados}</Text>
+                            <View style={style.mainCard}>
+                                <View style={style.mainCardHeader}>
+                                    <Text style={style.mainCardTitle}>Resumen de Nómina</Text>
                                 </View>
-                                <View style={style.row}>
-                                    <Text style={style.label}>Registros Asistencia:</Text>
-                                    <Text style={style.value}>{data.asistencias?.length || 0}</Text>
+                                <View style={style.statsRow}>
+                                    <View style={[style.statBox, { borderLeftColor: "#3B82F6" }]}>
+                                        <Text style={style.statBoxLabel}>Días Trabajados</Text>
+                                        <Text style={[style.statBoxValue, { color: "#3B82F6" }]}>{data.diasTrabajados}</Text>
+                                    </View>
+                                    <View style={[style.statBox, { borderLeftColor: "#F59E0B" }]}>
+                                        <Text style={style.statBoxLabel}>Registros</Text>
+                                        <Text style={[style.statBoxValue, { color: "#F59E0B" }]}>{data.asistencias?.length || 0}</Text>
+                                    </View>
                                 </View>
-                                <View style={style.row}>
-                                    <Text style={style.label}>Total:</Text>
-                                    <Text style={[style.value, { color: "#27AE60", fontSize: 18 }]}>${data.total}</Text>
+                                <View style={style.divider} />
+                                <View style={style.totalSection}>
+                                    <Text style={style.totalLabel}>Total a Pagar</Text>
+                                    <Text style={style.totalAmount}>${data.total}</Text>
                                 </View>
                             </View>
                         </View>
@@ -73,64 +83,128 @@ export const NominaScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: "#0F172A",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: "#0F172A",
     },
     content: {
         flex: 1,
-        padding: 15,
+        paddingHorizontal: 14,
+        paddingTop: 12,
     },
     filterContainer: {
         marginBottom: 20,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: "#334155",
+    },
+    dateInputRow: {
+        flexDirection: "row",
+        gap: 10,
+        marginBottom: 12,
+    },
+    inputHalf: {
+        flex: 1,
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: "#0F172A",
         borderRadius: 8,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: "#DDD",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderWidth: 2,
+        borderColor: "#475569",
+        color: "#E2E8F0",
+        fontSize: 13,
+        fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#4A90E2",
-        borderRadius: 8,
-        paddingVertical: 12,
+        backgroundColor: "#10B981",
+        borderRadius: 10,
+        paddingVertical: 13,
         alignItems: "center",
+        shadowColor: '#10B981',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+        elevation: 5,
     },
     btnBuscarText: {
         color: "white",
-        fontWeight: "bold",
-        fontSize: 16,
+        fontWeight: "700",
+        fontSize: 14,
+        letterSpacing: 0.5,
     },
     dataContainer: {
-        gap: 10,
+        marginBottom: 16,
     },
-    card: {
-        backgroundColor: "white",
-        borderRadius: 8,
-        padding: 15,
-        marginBottom: 10,
+    mainCard: {
+        backgroundColor: "#1E293B",
+        borderRadius: 14,
+        padding: 18,
+        marginBottom: 12,
+        borderWidth: 2,
+        borderColor: "#10B981",
+        shadowColor: '#10B981',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
     },
-    label: {
-        fontSize: 14,
-        color: "#666",
+    mainCardHeader: {
+        marginBottom: 16,
     },
-    value: {
-        fontSize: 16,
-        fontWeight: "bold",
-        color: "#333",
+    mainCardTitle: {
+        fontSize: 18,
+        fontWeight: "800",
+        color: "#F1F5F9",
     },
-    row: {
+    statsRow: {
         flexDirection: "row",
-        justifyContent: "space-between",
+        gap: 12,
+        marginBottom: 16,
+    },
+    statBox: {
+        flex: 1,
+        backgroundColor: "#0F172A",
+        borderRadius: 10,
+        borderLeftWidth: 4,
+        padding: 14,
+    },
+    statBoxLabel: {
+        fontSize: 11,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 8,
+        textTransform: "uppercase",
+    },
+    statBoxValue: {
+        fontSize: 22,
+        fontWeight: "800",
+    },
+    divider: {
+        height: 1,
+        backgroundColor: "#334155",
+        marginVertical: 14,
+    },
+    totalSection: {
         alignItems: "center",
-        paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+    },
+    totalLabel: {
+        fontSize: 12,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 8,
+        textTransform: "uppercase",
+    },
+    totalAmount: {
+        fontSize: 32,
+        fontWeight: "900",
+        color: "#10B981",
     },
 });

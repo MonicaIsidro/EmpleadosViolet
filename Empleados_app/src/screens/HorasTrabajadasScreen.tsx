@@ -24,47 +24,62 @@ export const HorasTrabajadasScreen = ({ route }: Props) => {
         <View style={style.root}>
             {isLoading ? (
                 <View style={style.containerLoading}>
-                    <ActivityIndicator size="large" color="#4A90E2" />
+                    <ActivityIndicator size="large" color="#7C3AED" />
                 </View>
             ) : (
                 <ScrollView style={style.content}>
                     <View style={style.filterContainer}>
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Inicio"
-                            value={fechaInicio}
-                            onChangeText={setFechaInicio}
-                        />
-                        <TextInput
-                            style={style.input}
-                            placeholder="Fecha Fin"
-                            value={fechaFin}
-                            onChangeText={setFechaFin}
-                        />
+                        <View style={style.dateInputRow}>
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaInicio}
+                                onChangeText={setFechaInicio}
+                            />
+                            <TextInput
+                                style={[style.input, style.inputHalf]}
+                                placeholder="DD/MM/YYYY"
+                                placeholderTextColor="#64748B"
+                                value={fechaFin}
+                                onChangeText={setFechaFin}
+                            />
+                        </View>
                         <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                            <Text style={style.btnBuscarText}>Buscar</Text>
+                            <Text style={style.btnBuscarText}>Consultar Horas</Text>
                         </TouchableOpacity>
                     </View>
 
                     {data && Array.isArray(data) && data.length > 0 && (
                         <View style={style.dataContainer}>
+                            <View style={style.headerStats}>
+                                <View style={style.statCard}>
+                                    <Text style={style.statLabel}>Total de Registros</Text>
+                                    <Text style={style.statValue}>{data.length}</Text>
+                                </View>
+                            </View>
                             {data.map((item, index) => (
                                 <View key={index} style={style.card}>
-                                    <View style={style.row}>
-                                        <Text style={style.label}>Empleado:</Text>
-                                        <Text style={style.value}>{item.e_nombre} {item.e_apellido_p}</Text>
+                                    <View style={style.cardHeader}>
+                                        <View>
+                                            <Text style={style.empleadoName}>{item.e_nombre}</Text>
+                                            <Text style={style.empleadoLastName}>{item.e_apellido_p}</Text>
+                                        </View>
+                                        <View style={style.horasBadge}>
+                                            <Text style={style.horasValue}>{item.a_horasTrabajadas}</Text>
+                                            <Text style={style.horasLabel}>hrs</Text>
+                                        </View>
                                     </View>
-                                    <View style={style.row}>
-                                        <Text style={style.label}>Fecha:</Text>
-                                        <Text style={style.value}>{item.a_fecha}</Text>
-                                    </View>
-                                    <View style={style.row}>
-                                        <Text style={style.label}>Horas Trabajadas:</Text>
-                                        <Text style={[style.value, { color: "#4A90E2" }]}>{item.a_horasTrabajadas}</Text>
-                                    </View>
-                                    <View style={style.row}>
-                                        <Text style={style.label}>Turno:</Text>
-                                        <Text style={style.value}>{item.a_turno}</Text>
+                                    <View style={style.cardDivider} />
+                                    <View style={style.infoRow}>
+                                        <View style={style.infoBox}>
+                                            <Text style={style.infoLabel}>Fecha</Text>
+                                            <Text style={style.infoValue}>{item.a_fecha}</Text>
+                                        </View>
+                                        <View style={style.infoBox}>
+                                            <Text style={style.infoLabel}>Turno</Text>
+                                            <Text style={style.infoValue}>{item.a_turno}</Text>
+                                        </View>
                                     </View>
                                 </View>
                             ))}
@@ -79,64 +94,171 @@ export const HorasTrabajadasScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: "#0F172A",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: "#0F172A",
     },
     content: {
         flex: 1,
-        padding: 15,
+        paddingHorizontal: 14,
+        paddingTop: 12,
     },
     filterContainer: {
         marginBottom: 20,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: "#334155",
+    },
+    dateInputRow: {
+        flexDirection: "row",
+        gap: 10,
+        marginBottom: 12,
+    },
+    inputHalf: {
+        flex: 1,
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: "#0F172A",
         borderRadius: 8,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: "#DDD",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderWidth: 2,
+        borderColor: "#475569",
+        color: "#E2E8F0",
+        fontSize: 13,
+        fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#4A90E2",
-        borderRadius: 8,
-        paddingVertical: 12,
+        backgroundColor: "#F59E0B",
+        borderRadius: 10,
+        paddingVertical: 13,
         alignItems: "center",
+        shadowColor: '#F59E0B',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+        elevation: 5,
     },
     btnBuscarText: {
         color: "white",
-        fontWeight: "bold",
-        fontSize: 16,
+        fontWeight: "700",
+        fontSize: 14,
+        letterSpacing: 0.5,
     },
     dataContainer: {
-        gap: 10,
+        marginBottom: 16,
+    },
+    headerStats: {
+        marginBottom: 16,
+        flexDirection: "row",
+        justifyContent: "space-around",
+    },
+    statCard: {
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        minWidth: "50%",
+        alignItems: "center",
+        borderWidth: 2,
+        borderColor: "#F59E0B",
+        shadowColor: '#F59E0B',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
+    },
+    statLabel: {
+        fontSize: 11,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 6,
+        textTransform: "uppercase",
+    },
+    statValue: {
+        fontSize: 24,
+        fontWeight: "800",
+        color: "#F59E0B",
     },
     card: {
-        backgroundColor: "white",
-        borderRadius: 8,
-        padding: 15,
-        marginBottom: 10,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 14,
+        marginBottom: 14,
+        borderWidth: 1,
+        borderColor: "#334155",
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+        elevation: 3,
     },
-    label: {
-        fontSize: 14,
-        color: "#666",
-    },
-    value: {
-        fontSize: 16,
-        fontWeight: "bold",
-        color: "#333",
-    },
-    row: {
+    cardHeader: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
+        marginBottom: 12,
+    },
+    empleadoName: {
+        fontSize: 14,
+        fontWeight: "700",
+        color: "#F1F5F9",
+    },
+    empleadoLastName: {
+        fontSize: 12,
+        fontWeight: "500",
+        color: "#94A3B8",
+        marginTop: 2,
+    },
+    horasBadge: {
+        backgroundColor: "#F59E0B",
+        borderRadius: 10,
+        paddingHorizontal: 14,
         paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+        alignItems: "center",
+    },
+    horasValue: {
+        fontSize: 16,
+        fontWeight: "800",
+        color: "white",
+    },
+    horasLabel: {
+        fontSize: 10,
+        fontWeight: "600",
+        color: "rgba(255,255,255,0.8)",
+        marginTop: 2,
+    },
+    cardDivider: {
+        height: 1,
+        backgroundColor: "#334155",
+        marginVertical: 12,
+    },
+    infoRow: {
+        flexDirection: "row",
+        gap: 12,
+    },
+    infoBox: {
+        flex: 1,
+        backgroundColor: "#0F172A",
+        borderRadius: 8,
+        padding: 10,
+        alignItems: "center",
+    },
+    infoLabel: {
+        fontSize: 10,
+        color: "#94A3B8",
+        fontWeight: "600",
+        textTransform: "uppercase",
+        marginBottom: 4,
+    },
+    infoValue: {
+        fontSize: 13,
+        fontWeight: "700",
+        color: "#F59E0B",
     },
 });

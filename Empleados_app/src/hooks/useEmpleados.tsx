@@ -11,7 +11,7 @@ interface UseEmpleados {
 export const useEmpleados = (): UseEmpleados => {
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [empleados, setEmpleados] = useState<CreateEmpleadoDto[]>([]);
-    const nextPageUrl = useRef("http://192.168.100.19:3000/api/dsm44/empleados");
+    const nextPageUrl = useRef("http://10.42.119.230:3000/api/dsm44/empleados");
 
     const LoadEmpleados = async() => {
         if (isLoading) return; 

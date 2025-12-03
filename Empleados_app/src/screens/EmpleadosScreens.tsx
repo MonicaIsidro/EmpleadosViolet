@@ -12,16 +12,28 @@ export const EmpleadosScreens = ({ route, navigation }: Props) => {
 
     if (!empleado) {
         return (
-            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <ActivityIndicator color="black" size={60} />
+            <View style={styles.containerLoading}>
+                <ActivityIndicator color="#7C3AED" size={60} />
             </View>
         );
     }
 
     return(
-        <View style={{ flex: 1 }}>
-            {/*Detail*/}
+        <View style={styles.root}>
             <EmpleadosDetail empleado={empleado} navigation={navigation} />
         </View>
     );
-}
+};
+
+const styles = StyleSheet.create({
+    root: {
+        flex: 1,
+        backgroundColor: '#0F172A',
+    },
+    containerLoading: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: '#0F172A',
+    },
+});

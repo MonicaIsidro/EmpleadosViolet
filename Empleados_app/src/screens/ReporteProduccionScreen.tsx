@@ -23,27 +23,31 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
     if (isLoading) {
         return (
             <View style={style.containerLoading}>
-                <ActivityIndicator size="large" color="#4A90E2" />
+                <ActivityIndicator size="large" color="#7C3AED" />
             </View>
         );
     }
 
     const renderHeader = () => (
         <View style={style.filterContainer}>
-            <TextInput
-                style={style.input}
-                placeholder="Fecha Inicio"
-                value={fechaInicio}
-                onChangeText={setFechaInicio}
-            />
-            <TextInput
-                style={style.input}
-                placeholder="Fecha Fin"
-                value={fechaFin}
-                onChangeText={setFechaFin}
-            />
+            <View style={style.dateInputRow}>
+                <TextInput
+                    style={[style.input, style.inputHalf]}
+                    placeholder="DD/MM/YYYY"
+                    placeholderTextColor="#64748B"
+                    value={fechaInicio}
+                    onChangeText={setFechaInicio}
+                />
+                <TextInput
+                    style={[style.input, style.inputHalf]}
+                    placeholder="DD/MM/YYYY"
+                    placeholderTextColor="#64748B"
+                    value={fechaFin}
+                    onChangeText={setFechaFin}
+                />
+            </View>
             <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                <Text style={style.btnBuscarText}>Buscar</Text>
+                <Text style={style.btnBuscarText}>Cargar Producción</Text>
             </TouchableOpacity>
         </View>
     );
@@ -57,21 +61,26 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
                 ListHeaderComponent={renderHeader}
                 renderItem={({ item }) => (
                     <View style={style.card}>
-                        <View style={style.row}>
-                            <Text style={style.label}>Empleado:</Text>
-                            <Text style={style.value}>{item.e_nombre} {item.e_apellido_p}</Text>
+                        <View style={style.cardTop}>
+                            <View>
+                                <Text style={style.empleadoName}>{item.e_nombre}</Text>
+                                <Text style={style.empleadoLastName}>{item.e_apellido_p}</Text>
+                            </View>
+                            <View style={[style.unidadBadge, { backgroundColor: typeof item.p_unidadesProducidas === 'string' ? parseInt(item.p_unidadesProducidas) > 100 ? '#27AE60' : '#F59E0B' : item.p_unidadesProducidas > 100 ? '#27AE60' : '#F59E0B' }]}>
+                                <Text style={style.unidadBadgeValue}>{item.p_unidadesProducidas}</Text>
+                                <Text style={style.unidadBadgeLabel}>unidades</Text>
+                            </View>
                         </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Fecha:</Text>
-                            <Text style={style.value}>{item.p_fecha}</Text>
-                        </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Unidades:</Text>
-                            <Text style={[style.value, { color: "#27AE60" }]}>{item.p_unidadesProducidas}</Text>
-                        </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Turno:</Text>
-                            <Text style={style.value}>{item.p_turno}</Text>
+                        <View style={style.cardDivider} />
+                        <View style={style.cardBottom}>
+                            <View style={style.infoBox}>
+                                <Text style={style.infoLabel}>Fecha</Text>
+                                <Text style={style.infoValue}>{item.p_fecha}</Text>
+                            </View>
+                            <View style={style.infoBox}>
+                                <Text style={style.infoLabel}>Turno</Text>
+                                <Text style={style.infoValue}>{item.p_turno}</Text>
+                            </View>
                         </View>
                     </View>
                 )}
@@ -83,64 +92,136 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: "#0F172A",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: "#0F172A",
     },
     content: {
         flex: 1,
-        padding: 15,
+        paddingHorizontal: 14,
+        paddingTop: 12,
     },
     filterContainer: {
         marginBottom: 20,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: "#334155",
+    },
+    dateInputRow: {
+        flexDirection: "row",
+        gap: 10,
+        marginBottom: 12,
+    },
+    inputHalf: {
+        flex: 1,
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: "#0F172A",
         borderRadius: 8,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: "#DDD",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderWidth: 2,
+        borderColor: "#475569",
+        color: "#E2E8F0",
+        fontSize: 13,
+        fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#4A90E2",
-        borderRadius: 8,
-        paddingVertical: 12,
+        backgroundColor: "#EC4899",
+        borderRadius: 10,
+        paddingVertical: 13,
         alignItems: "center",
+        shadowColor: '#EC4899',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+        elevation: 5,
     },
     btnBuscarText: {
         color: "white",
-        fontWeight: "bold",
-        fontSize: 16,
-    },
-    dataContainer: {
-        gap: 10,
+        fontWeight: "700",
+        fontSize: 14,
+        letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "white",
-        borderRadius: 8,
-        padding: 15,
-        marginBottom: 10,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 14,
+        marginBottom: 14,
+        borderWidth: 1,
+        borderColor: "#334155",
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+        elevation: 3,
     },
-    label: {
-        fontSize: 14,
-        color: "#666",
-    },
-    value: {
-        fontSize: 16,
-        fontWeight: "bold",
-        color: "#333",
-    },
-    row: {
+    cardTop: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
+        marginBottom: 12,
+    },
+    empleadoName: {
+        fontSize: 14,
+        fontWeight: "700",
+        color: "#F1F5F9",
+    },
+    empleadoLastName: {
+        fontSize: 12,
+        fontWeight: "500",
+        color: "#94A3B8",
+        marginTop: 2,
+    },
+    unidadBadge: {
+        borderRadius: 10,
+        paddingHorizontal: 12,
         paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+        alignItems: "center",
+    },
+    unidadBadgeValue: {
+        fontSize: 16,
+        fontWeight: "800",
+        color: "white",
+    },
+    unidadBadgeLabel: {
+        fontSize: 10,
+        fontWeight: "600",
+        color: "rgba(255,255,255,0.8)",
+        marginTop: 2,
+    },
+    cardDivider: {
+        height: 1,
+        backgroundColor: "#334155",
+        marginVertical: 12,
+    },
+    cardBottom: {
+        flexDirection: "row",
+        gap: 12,
+    },
+    infoBox: {
+        flex: 1,
+        backgroundColor: "#0F172A",
+        borderRadius: 8,
+        padding: 10,
+        alignItems: "center",
+    },
+    infoLabel: {
+        fontSize: 10,
+        color: "#94A3B8",
+        fontWeight: "600",
+        textTransform: "uppercase",
+        marginBottom: 4,
+    },
+    infoValue: {
+        fontSize: 13,
+        fontWeight: "700",
+        color: "#EC4899",
     },
 });

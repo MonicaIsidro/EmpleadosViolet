@@ -19,41 +19,32 @@ export const EmpleadosCard = ({empleado}: Props) => {
         <View>  
             <TouchableOpacity
                 onPress={ () => navigation.navigate("Reportes", { empleado }) }
-                activeOpacity={ 0.8 }
+                activeOpacity={ 0.7 }
             >
                 <View
                     style={{
                         ...style.cardContainer,
-                        width: widthDimension * 0.4,
+                        width: widthDimension * 0.42,
                     }}
                 >
-                    <View
-                        style={{
-                            ...style.backgroundTop,
-                            backgroundColor: "#4A90E2"
-                        }}
-                    />
-                    <View
-                        style={{
-                            ...style.backgroundButtom,
-                            backgroundColor: "#357ABD"
-                        }}
-                    />
-                    <Text
-                        style={ style.nombre }
-                    >
-                        { empleado.nombre }
-                    </Text>
-                    <Text
-                        style={ style.apellido }
-                    >
-                        { empleado.apellido_p }
-                    </Text>
-                    <Text
-                        style={ style.puesto }
-                    >
-                        { empleado.area }
-                    </Text>
+                    <View style={ style.colorBar } />
+                    <View style={ style.contentWrapper }>
+                        <Text
+                            style={ style.nombre }
+                        >
+                            { empleado.nombre }
+                        </Text>
+                        <Text
+                            style={ style.apellido }
+                        >
+                            { empleado.apellido_p }
+                        </Text>
+                        <Text
+                            style={ style.puesto }
+                        >
+                            { empleado.area }
+                        </Text>
+                    </View>
                 </View>
             </TouchableOpacity>
         </View>
@@ -62,58 +53,49 @@ export const EmpleadosCard = ({empleado}: Props) => {
 
 const style = StyleSheet.create({
     cardContainer: {
-        marginHorizontal: 10,
+        marginHorizontal: 8,
         width: 120,
-        height: 140,
-        marginBottom: 25,
-        borderRadius: 20,
+        height: 160,
+        marginBottom: 18,
+        borderRadius: 12,
         overflow: "hidden",
-        justifyContent: "center",
-        alignItems: "center"
+        backgroundColor: '#FFFFFF',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+        elevation: 3
     },
-    backgroundTop: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: "50%",
-        backgroundColor: "#4A90E2",
-        transform: [
-            { rotateX: "20deg" },
-            { rotateY: "-40deg" },
-            { scale: 2 }
-        ]
+    colorBar: {
+        height: 4,
+        backgroundColor: '#3B82F6',
+        width: '100%'
     },
-    backgroundButtom: {
-        position: "absolute",
-        top: "50%",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundColor: "#357ABD",
-        transform: [
-            { rotateX: "20deg" },
-            { rotateY: "-40deg" },
-            { scale: 2 }
-        ]
+    contentWrapper: {
+        flex: 1,
+        paddingHorizontal: 12,
+        paddingVertical: 14,
+        justifyContent: 'flex-start'
     },
     nombre: {
-        color: "white",
-        fontSize: 16,
-        fontWeight: "bold",
-        marginBottom: 5,
-        zIndex: 1
+        color: "#1F2937",
+        fontSize: 15,
+        fontWeight: "700",
+        marginBottom: 6,
+        lineHeight: 18
     },
     apellido: {
-        color: "white",
-        fontSize: 14,
-        marginBottom: 5,
-        zIndex: 1
+        color: "#6B7280",
+        fontSize: 13,
+        fontWeight: "600",
+        marginBottom: 8,
+        lineHeight: 16
     },
     puesto: {
-        color: "#FFE082",
-        fontSize: 12,
-        fontWeight: "600",
-        zIndex: 1
+        color: "#3B82F6",
+        fontSize: 11,
+        fontWeight: "700",
+        textTransform: "uppercase",
+        letterSpacing: 0.3
     }
 });

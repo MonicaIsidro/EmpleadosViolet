@@ -9,6 +9,7 @@ import { ReporteProduccionScreen } from '../screens/ReporteProduccionScreen';
 import { HorasTrabajadasScreen } from '../screens/HorasTrabajadasScreen';
 import { UnidadesProducidasScreen } from '../screens/UnidadesProducidasScreen';
 import { CreateEmpleadoDto } from '../interfaces/empleadosInterface';
+import { HomeEmpleados } from '../screens/HomeEmpleados';
 
 export type ReportesDrawerParams = {
     EmpleadosScreens: { empleado: CreateEmpleadoDto };
@@ -29,16 +30,37 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
             screenOptions={{
                 headerShown: true,
                 headerStyle: {
-                    backgroundColor: '#4A90E2',
+                    backgroundColor: '#1E293B',
+                    borderBottomWidth: 2,
+                    borderBottomColor: '#7C3AED',
                 },
-                headerTintColor: 'white',
+                headerTintColor: '#FFFFFF',
                 headerTitleStyle: {
-                    fontWeight: 'bold',
+                    fontWeight: '800',
+                    fontSize: 17,
+                    letterSpacing: 0.3,
+                    color: '#FFFFFF',
                 },
-                drawerActiveTintColor: '#4A90E2',
-                drawerInactiveTintColor: '#666',
+                drawerActiveTintColor: '#7C3AED',
+                drawerInactiveTintColor: '#94A3B8',
+                drawerActiveBackgroundColor: '#0F172A',
                 drawerLabelStyle: {
                     fontSize: 14,
+                    fontWeight: '600',
+                    letterSpacing: 0.2,
+                },
+                drawerStyle: {
+                    backgroundColor: '#1E293B',
+                    borderRightWidth: 1,
+                    borderRightColor: '#334155',
+                },
+                drawerItemStyle: {
+                    borderRadius: 10,
+                    marginHorizontal: 10,
+                    marginVertical: 6,
+                    paddingVertical: 12,
+                    borderLeftWidth: 3,
+                    borderLeftColor: 'transparent',
                 },
             }}
         >

@@ -23,59 +23,50 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
     if (isLoading) {
         return (
             <View style={style.containerLoading}>
-                <ActivityIndicator size={60} color="black" />
-            </View>
-        );
-    }
-
-    if (isLoading) {
-        return (
-            <View style={style.containerLoading}>
-                <ActivityIndicator size="large" color="#4A90E2" />
+                <ActivityIndicator size={60} color="#7C3AED" />
             </View>
         );
     }
 
     const renderHeader = () => (
         <>
-            <View style={style.filterContainer}>
-                <TextInput
-                    style={style.input}
-                    placeholder="Fecha Inicio"
-                    value={fechaInicio}
-                    onChangeText={setFechaInicio}
-                />
-                <TextInput
-                    style={style.input}
-                    placeholder="Fecha Fin"
-                    value={fechaFin}
-                    onChangeText={setFechaFin}
-                />
-                <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                    <Text style={style.btnBuscarText}>Buscar</Text>
-                </TouchableOpacity>
+            <View style={style.headerStats}>
+                {data && (
+                    <>
+                        <View style={style.statCard}>
+                            <Text style={style.statLabel}>Total Registros</Text>
+                            <Text style={style.statValue}>{data.total}</Text>
+                        </View>
+                    </>
+                )}
             </View>
 
-            {data && (
-                <View style={style.dataContainer}>
-                    <View style={style.card}>
-                        <Text style={style.label}>Total Registros:</Text>
-                        <Text style={style.value}>{data.total}</Text>
-                    </View>
+            <View style={style.filterContainer}>
+                <View style={style.dateInputRow}>
+                    <TextInput
+                        style={[style.input, style.inputHalf]}
+                        placeholder="DD/MM/YYYY"
+                        placeholderTextColor="#64748B"
+                        value={fechaInicio}
+                        onChangeText={setFechaInicio}
+                    />
+                    <TextInput
+                        style={[style.input, style.inputHalf]}
+                        placeholder="DD/MM/YYYY"
+                        placeholderTextColor="#64748B"
+                        value={fechaFin}
+                        onChangeText={setFechaFin}
+                    />
                 </View>
-            )}
+                <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
+                    <Text style={style.btnBuscarText}>Buscar Registros</Text>
+                </TouchableOpacity>
+            </View>
         </>
     );
 
     return (
         <View style={style.root}>
-            <View style={style.headerContainer}>
-                <TouchableOpacity onPress={() => navigation.goBack()}>
-                    <Text style={style.backBtn}>←</Text>
-                </TouchableOpacity>
-                <Text style={style.titulo}>Reporte Asistencia</Text>
-            </View>
-
             <FlatList
                 style={style.content}
                 data={data?.data || []}
@@ -83,25 +74,23 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
                 ListHeaderComponent={renderHeader}
                 renderItem={({ item }) => (
                     <View style={style.card}>
-                        <View style={style.row}>
-                            <Text style={style.label}>Empleado:</Text>
-                            <Text style={style.value}>{item.e_nombre} {item.e_apellido_p}</Text>
+                        <View style={style.cardHeader}>
+                            <Text style={style.empleadoName}>{item.e_nombre} {item.e_apellido_p}</Text>
+                            <View style={[style.turnoBadge, { backgroundColor: item.a_turno === 'Matutino' ? '#3B82F6' : item.a_turno === 'Vespertino' ? '#F59E0B' : '#7C3AED' }]}>
+                                <Text style={style.turnoBadgeText}>{item.a_turno}</Text>
+                            </View>
                         </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Fecha:</Text>
-                            <Text style={style.value}>{item.a_fecha}</Text>
-                        </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Hora Entrada:</Text>
-                            <Text style={[style.value, { color: "#4A90E2" }]}>{item.a_horaEntrada}</Text>
-                        </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Hora Salida:</Text>
-                            <Text style={[style.value, { color: "#E74C3C" }]}>{item.a_horaSalida}</Text>
-                        </View>
-                        <View style={style.row}>
-                            <Text style={style.label}>Turno:</Text>
-                            <Text style={[style.value, { color: "#F39C12" }]}>{item.a_turno}</Text>
+                        <View style={style.cardDivider} />
+                        <View style={style.timeContainer}>
+                            <View style={style.timeBlock}>
+                                <Text style={style.timeLabel}>Entrada</Text>
+                                <Text style={style.timeValue}>{item.a_horaEntrada}</Text>
+                            </View>
+                            <View style={style.timeSeparator} />
+                            <View style={style.timeBlock}>
+                                <Text style={style.timeLabel}>Salida</Text>
+                                <Text style={style.timeValue}>{item.a_horaSalida}</Text>
+                            </View>
                         </View>
                     </View>
                 )}
@@ -113,83 +102,159 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F5F5F5",
+        backgroundColor: "#0F172A",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-    },
-    headerContainer: {
-        backgroundColor: "#4A90E2",
-        paddingVertical: 20,
-        paddingHorizontal: 15,
-        flexDirection: "row",
-        alignItems: "center",
-    },
-    backBtn: {
-        fontSize: 30,
-        color: "white",
-        marginRight: 10,
-    },
-    titulo: {
-        color: "white",
-        fontSize: 18,
-        fontWeight: "bold",
-        flex: 1,
+        backgroundColor: "#0F172A",
     },
     content: {
         flex: 1,
-        padding: 15,
+        paddingHorizontal: 14,
+        paddingTop: 12,
+    },
+    headerStats: {
+        marginBottom: 18,
+        flexDirection: "row",
+        justifyContent: "space-around",
+    },
+    statCard: {
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 18,
+        minWidth: "45%",
+        alignItems: "center",
+        borderWidth: 2,
+        borderColor: "#3B82F6",
+        shadowColor: '#3B82F6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 5,
+    },
+    statLabel: {
+        fontSize: 11,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 6,
+        textTransform: "uppercase",
+    },
+    statValue: {
+        fontSize: 26,
+        fontWeight: "800",
+        color: "#3B82F6",
     },
     filterContainer: {
         marginBottom: 20,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        borderWidth: 1,
+        borderColor: "#334155",
+    },
+    dateInputRow: {
+        flexDirection: "row",
+        gap: 10,
+        marginBottom: 12,
+    },
+    inputHalf: {
+        flex: 1,
     },
     input: {
-        backgroundColor: "white",
+        backgroundColor: "#0F172A",
         borderRadius: 8,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: "#DDD",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        borderWidth: 2,
+        borderColor: "#475569",
+        color: "#E2E8F0",
+        fontSize: 13,
+        fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#4A90E2",
-        borderRadius: 8,
-        paddingVertical: 12,
+        backgroundColor: "#3B82F6",
+        borderRadius: 10,
+        paddingVertical: 13,
         alignItems: "center",
+        shadowColor: '#3B82F6',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.4,
+        shadowRadius: 8,
+        elevation: 5,
     },
     btnBuscarText: {
         color: "white",
-        fontWeight: "bold",
-        fontSize: 16,
-    },
-    dataContainer: {
-        gap: 10,
+        fontWeight: "700",
+        fontSize: 14,
+        letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "white",
-        borderRadius: 8,
-        padding: 15,
-        marginBottom: 10,
+        backgroundColor: "#1E293B",
+        borderRadius: 12,
+        padding: 16,
+        marginBottom: 14,
+        borderWidth: 1,
+        borderColor: "#334155",
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.15,
+        shadowRadius: 4,
+        elevation: 3,
     },
-    label: {
-        fontSize: 14,
-        color: "#666",
-        marginBottom: 5,
-    },
-    value: {
-        fontSize: 16,
-        fontWeight: "bold",
-        color: "#333",
-    },
-    row: {
+    cardHeader: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        paddingVertical: 8,
-        borderBottomWidth: 1,
-        borderBottomColor: "#eee",
+        marginBottom: 12,
+    },
+    empleadoName: {
+        fontSize: 15,
+        fontWeight: "700",
+        color: "#F1F5F9",
+        flex: 1,
+    },
+    turnoBadge: {
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderRadius: 20,
+    },
+    turnoBadgeText: {
+        color: "white",
+        fontSize: 11,
+        fontWeight: "700",
+    },
+    cardDivider: {
+        height: 1,
+        backgroundColor: "#334155",
+        marginBottom: 12,
+    },
+    timeContainer: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-around",
+    },
+    timeBlock: {
+        alignItems: "center",
+        flex: 1,
+    },
+    timeLabel: {
+        fontSize: 11,
+        color: "#94A3B8",
+        fontWeight: "600",
+        marginBottom: 6,
+        textTransform: "uppercase",
+    },
+    timeValue: {
+        fontSize: 16,
+        fontWeight: "800",
+        color: "#7C3AED",
+    },
+    timeSeparator: {
+        width: 2,
+        height: 40,
+        backgroundColor: "#334155",
+        marginHorizontal: 12,
     },
 });
