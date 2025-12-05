@@ -2,11 +2,11 @@ import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { EmpleadosScreens } from '../screens/EmpleadosScreens';
 import { ReporteAsistenciaScreen } from '../screens/ReporteAsistenciaScreen';
-import { AsistenciaEmpleadoScreen } from '../screens/AsistenciaEmpleadoScreen';
+//import { AsistenciaEmpleadoScreen } from '../screens/AsistenciaEmpleadoScreen';
 import { NominaScreen } from '../screens/NominaScreen';
-import { DiasTrabaladosScreen } from '../screens/DiasTrabaladosScreen';
+//import { DiasTrabaladosScreen } from '../screens/DiasTrabaladosScreen';
 import { ReporteProduccionScreen } from '../screens/ReporteProduccionScreen';
-import { HorasTrabajadasScreen } from '../screens/HorasTrabajadasScreen';
+//import { HorasTrabajadasScreen } from '../screens/HorasTrabajadasScreen';
 import { UnidadesProducidasScreen } from '../screens/UnidadesProducidasScreen';
 import { CreateEmpleadoDto } from '../interfaces/empleadosInterface';
 import { HomeEmpleados } from '../screens/HomeEmpleados';
@@ -14,11 +14,11 @@ import { HomeEmpleados } from '../screens/HomeEmpleados';
 export type ReportesDrawerParams = {
     EmpleadosScreens: { empleado: CreateEmpleadoDto };
     ReporteAsistenciaScreen: { empleado: CreateEmpleadoDto };
-    AsistenciaEmpleadoScreen: { empleado: CreateEmpleadoDto };
+    //AsistenciaEmpleadoScreen: { empleado: CreateEmpleadoDto };
     NominaScreen: { empleado: CreateEmpleadoDto };
-    DiasTrabaladosScreen: { empleado: CreateEmpleadoDto };
+    //DiasTrabaladosScreen: { empleado: CreateEmpleadoDto };
     ReporteProduccionScreen: { empleado: CreateEmpleadoDto };
-    HorasTrabajadasScreen: { empleado: CreateEmpleadoDto };
+    //HorasTrabajadasScreen: { empleado: CreateEmpleadoDto };
     UnidadesProducidasScreen: { empleado: CreateEmpleadoDto };
 };
 
@@ -30,7 +30,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
             screenOptions={{
                 headerShown: true,
                 headerStyle: {
-                    backgroundColor: '#1E293B',
+                    backgroundColor: '#ffffffff',
                     borderBottomWidth: 2,
                     borderBottomColor: '#7C3AED',
                 },
@@ -39,18 +39,18 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     fontWeight: '800',
                     fontSize: 17,
                     letterSpacing: 0.3,
-                    color: '#FFFFFF',
+                    color: '#ffff',
                 },
                 drawerActiveTintColor: '#7C3AED',
                 drawerInactiveTintColor: '#94A3B8',
-                drawerActiveBackgroundColor: '#0F172A',
+                drawerActiveBackgroundColor: '#ffff',
                 drawerLabelStyle: {
                     fontSize: 14,
                     fontWeight: '600',
                     letterSpacing: 0.2,
                 },
                 drawerStyle: {
-                    backgroundColor: '#1E293B',
+                    backgroundColor: '#641262',
                     borderRightWidth: 1,
                     borderRightColor: '#334155',
                 },
@@ -82,7 +82,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     drawerLabel: 'Reporte Asistencia',
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name="AsistenciaEmpleadoScreen"
                 component={AsistenciaEmpleadoScreen}
                 initialParams={{ empleado }}
@@ -90,7 +90,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     title: 'Asistencia Detallada',
                     drawerLabel: 'Asistencia Detallada',
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name="NominaScreen"
                 component={NominaScreen}
@@ -100,7 +100,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     drawerLabel: 'Nómina',
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name="DiasTrabaladosScreen"
                 component={DiasTrabaladosScreen}
                 initialParams={{ empleado }}
@@ -108,7 +108,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     title: 'Días Trabajados',
                     drawerLabel: 'Días Trabajados',
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name="ReporteProduccionScreen"
                 component={ReporteProduccionScreen}
@@ -118,7 +118,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     drawerLabel: 'Reporte Producción',
                 }}
             />
-            <Drawer.Screen
+            {/* <Drawer.Screen
                 name="HorasTrabajadasScreen"
                 component={HorasTrabajadasScreen}
                 initialParams={{ empleado }}
@@ -126,7 +126,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     title: 'Horas Trabajadas',
                     drawerLabel: 'Horas Trabajadas',
                 }}
-            />
+            /> */}
             <Drawer.Screen
                 name="UnidadesProducidasScreen"
                 component={UnidadesProducidasScreen}

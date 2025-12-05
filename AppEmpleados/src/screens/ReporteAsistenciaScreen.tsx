@@ -28,42 +28,42 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
         );
     }
 
-    const renderHeader = () => (
-        <>
-            <View style={style.headerStats}>
-                {data && (
-                    <>
-                        <View style={style.statCard}>
-                            <Text style={style.statLabel}>Total Registros</Text>
-                            <Text style={style.statValue}>{data.total}</Text>
-                        </View>
-                    </>
-                )}
-            </View>
+    // `const renderHeader = () => (
+    //     <>
+    //         <View style={style.headerStats}>
+    //             {data && (
+    //                 <>
+    //                     <View style={style.statCard}>
+    //                         <Text style={style.statLabel}>Total Registros</Text>
+    //                         <Text style={style.statValue}>{data.total}</Text>
+    //                     </View>
+    //                 </>
+    //             )}
+    //         </View>
 
-            <View style={style.filterContainer}>
-                <View style={style.dateInputRow}>
-                    <TextInput
-                        style={[style.input, style.inputHalf]}
-                        placeholder="DD/MM/YYYY"
-                        placeholderTextColor="#64748B"
-                        value={fechaInicio}
-                        onChangeText={setFechaInicio}
-                    />
-                    <TextInput
-                        style={[style.input, style.inputHalf]}
-                        placeholder="DD/MM/YYYY"
-                        placeholderTextColor="#64748B"
-                        value={fechaFin}
-                        onChangeText={setFechaFin}
-                    />
-                </View>
-                <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                    <Text style={style.btnBuscarText}>Buscar Registros</Text>
-                </TouchableOpacity>
-            </View>
-        </>
-    );
+    //         <View style={style.filterContainer}>
+    //             <View style={style.dateInputRow}>
+    //                 <TextInput
+    //                     style={[style.input, style.inputHalf]}
+    //                     placeholder="DD/MM/YYYY"
+    //                     placeholderTextColor="#64748B"
+    //                     value={fechaInicio}
+    //                     onChangeText={setFechaInicio}
+    //                 />
+    //                 <TextInput
+    //                     style={[style.input, style.inputHalf]}
+    //                     placeholder="DD/MM/YYYY"
+    //                     placeholderTextColor="#64748B"
+    //                     value={fechaFin}
+    //                     onChangeText={setFechaFin}
+    //                 />
+    //             </View>
+    //             <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
+    //                 <Text style={style.btnBuscarText}>Buscar Registros</Text>
+    //             </TouchableOpacity>
+    //         </View>
+    //     </>
+    // );`
 
     return (
         <View style={style.root}>
@@ -71,11 +71,11 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
                 style={style.content}
                 data={data?.data || []}
                 keyExtractor={(item) => item.a_id_reg_a.toString()}
-                ListHeaderComponent={renderHeader}
+                //ListHeaderComponent={renderHeader}
                 renderItem={({ item }) => (
                     <View style={style.card}>
                         <View style={style.cardHeader}>
-                            <Text style={style.empleadoName}>{item.e_nombre} {item.e_apellido_p}</Text>
+                            <Text style={style.empleadoName}>   👷‍♂️ {item.e_nombre} {item.e_apellido_p}</Text>
                             <View style={[style.turnoBadge, { backgroundColor: item.a_turno === 'Matutino' ? '#3B82F6' : item.a_turno === 'Vespertino' ? '#F59E0B' : '#7C3AED' }]}>
                                 <Text style={style.turnoBadgeText}>{item.a_turno}</Text>
                             </View>
@@ -102,13 +102,13 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     content: {
         flex: 1,
@@ -121,7 +121,7 @@ const style = StyleSheet.create({
         justifyContent: "space-around",
     },
     statCard: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#F4C2F3",
         borderRadius: 12,
         padding: 18,
         minWidth: "45%",
@@ -148,7 +148,7 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#1E293B",
+        backgroundColor: "#F4C2F3",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
@@ -191,20 +191,20 @@ const style = StyleSheet.create({
         letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#F4C2F3",
         borderRadius: 12,
         padding: 16,
         marginBottom: 14,
         borderWidth: 1,
-        borderColor: "#334155",
-        shadowColor: '#000',
+        borderColor: "#BA55D3",
+        shadowColor: '#BA55D3',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 4,
         elevation: 3,
     },
     cardHeader: {
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: 12,
@@ -212,7 +212,7 @@ const style = StyleSheet.create({
     empleadoName: {
         fontSize: 15,
         fontWeight: "700",
-        color: "#F1F5F9",
+        color: "#0000",
         flex: 1,
     },
     turnoBadge: {
@@ -227,11 +227,11 @@ const style = StyleSheet.create({
     },
     cardDivider: {
         height: 1,
-        backgroundColor: "#334155",
+        backgroundColor: "#BA55D3",
         marginBottom: 12,
     },
     timeContainer: {
-        flexDirection: "row",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "space-around",
     },
@@ -241,7 +241,7 @@ const style = StyleSheet.create({
     },
     timeLabel: {
         fontSize: 11,
-        color: "#94A3B8",
+        color: "#0000",
         fontWeight: "600",
         marginBottom: 6,
         textTransform: "uppercase",
@@ -254,7 +254,7 @@ const style = StyleSheet.create({
     timeSeparator: {
         width: 2,
         height: 40,
-        backgroundColor: "#334155",
+        backgroundColor: "#BA55D3",
         marginHorizontal: 12,
     },
 });

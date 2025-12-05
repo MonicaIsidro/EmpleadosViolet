@@ -10,7 +10,7 @@ import {
     UnidadesProducidas,
 } from "../interfaces/empleadosInterface";
 
-const BASE_URL = "http://10.42.119.230:3000/api/dsm44/empleados";
+const BASE_URL = "http://192.168.1.5:3000/api/dsm44/empleados";
 
 export const useReporteAsistencia = () => {
     const [data, setData] = useState<ReporteAsistencia | null>(null);

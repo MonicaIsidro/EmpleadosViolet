@@ -55,7 +55,7 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
             {/* Información Personal */}
             <View style={styles.seccion}>
                 <View style={styles.seccionHeader}>
-                    <Text style={styles.iconSeccion}>👤</Text>
+                    {/*<Text style={styles.iconSeccion}>👤</Text>*/}
                     <Text style={styles.tituloSeccion}>Información Personal</Text>
                 </View>
                 
@@ -85,7 +85,7 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
             {/* Información Laboral */}
             <View style={styles.seccion}>
                 <View style={styles.seccionHeader}>
-                    <Text style={styles.iconSeccion}>💼</Text>
+                   
                     <Text style={styles.tituloSeccion}>Información Laboral</Text>
                 </View>
 
@@ -112,7 +112,7 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
             <View style={styles.seccionAcciones}>
                 <TouchableOpacity style={styles.btnAccion} onPress={goHome}>
                     <Text style={styles.btnAccionIcon}>← </Text>
-                    <Text style={styles.btnAccionText}>Regresar al Home</Text>
+                    <Text style={styles.btnAccionText}>Regresar</Text>
                 </TouchableOpacity>
             </View>
         </ScrollView>
@@ -122,29 +122,29 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
 const styles = StyleSheet.create({
     contenedor: {
         flex: 1,
-        backgroundColor: '#0F172A',
+        backgroundColor: '#F4B8FF',
         paddingVertical: 0,
     },
     headerCard: {
-        backgroundColor: '#1E293B',
+        backgroundColor: '#F4B8FF',
         paddingVertical: 28,
         paddingHorizontal: 20,
         flexDirection: 'row',
         alignItems: 'center',
         borderBottomWidth: 2,
-        borderBottomColor: '#7C3AED',
+        borderBottomColor: '#F4B8FF',
     },
     avatarLarge: {
         width: 80,
         height: 80,
         borderRadius: 16,
-        backgroundColor: '#7C3AED',
+        backgroundColor: '#3D0047',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 16,
         borderWidth: 3,
-        borderColor: '#A78BFA',
-        shadowColor: '#7C3AED',
+        borderColor: '#3D0047',
+        shadowColor: '#3D0047',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 12,
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
     },
     areaBadge: {
-        backgroundColor: '#7C3AED',
+        backgroundColor: '#3D0047',
     },
     turnoBadge: {
         backgroundColor: '#A78BFA',
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
         fontSize: 11,
         fontWeight: '700',
         color: '#FFFFFF',
-        letterSpacing: 0.5,
+        letterSpacing: 0.2,
         textTransform: 'uppercase',
     },
     statusBadge: {
@@ -210,12 +210,12 @@ const styles = StyleSheet.create({
         marginTop: 20,
         marginHorizontal: 16,
         marginBottom: 16,
-        backgroundColor: '#1E293B',
+        backgroundColor: '#ffffff',
         borderRadius: 14,
         paddingHorizontal: 16,
         paddingVertical: 18,
         borderLeftWidth: 4,
-        borderLeftColor: '#7C3AED',
+        borderLeftColor: '#3D0047',
         shadowColor: '#7C3AED',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.1,
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
         marginBottom: 18,
         paddingBottom: 12,
         borderBottomWidth: 1,
-        borderBottomColor: '#334155',
+        borderBottomColor: '#ffffff',
     },
     iconSeccion: {
         fontSize: 20,
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     tituloSeccion: {
         fontSize: 16,
         fontWeight: '800',
-        color: '#E2E8F0',
+        color: '#3D0047',
         letterSpacing: 0.3,
     },
     detallesFila: {
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     },
     detalle: {
         flex: 1,
-        backgroundColor: '#0F172A',
+        backgroundColor: '#F4B8FF',
         borderRadius: 10,
         paddingHorizontal: 12,
         paddingVertical: 12,
@@ -255,12 +255,12 @@ const styles = StyleSheet.create({
         borderColor: '#334155',
     },
     detallesFilaCompleta: {
-        backgroundColor: '#0F172A',
+        backgroundColor: '#F4B8FF',
         borderRadius: 10,
         paddingHorizontal: 12,
         paddingVertical: 12,
         borderWidth: 1,
-        borderColor: '#334155',
+        borderColor: '#F4B8FF',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
     labelDetalle: {
         fontSize: 11,
         fontWeight: '600',
-        color: '#94A3B8',
+        color: '#00000',
         marginBottom: 6,
         letterSpacing: 0.2,
         textTransform: 'uppercase',

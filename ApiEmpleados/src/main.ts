@@ -13,7 +13,8 @@ const capibara = async () => {
   app.enableCors({
       origin: [
           "http://localhost:8081",
-          "http://10.42.119.230:8081"
+          "http://10.42.119.230:8081",
+          "http://192.168.1.5:8081",
       ],
       methods: "GET, HEAD, PUT, PATCH, POST, DELETE, OPTIONS",
       credentials: true

@@ -83,13 +83,13 @@ export const UnidadesProducidasScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     content: {
         flex: 1,
@@ -98,7 +98,7 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#1E293B",
+        backgroundColor: "#ffffff",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
@@ -124,11 +124,11 @@ const style = StyleSheet.create({
         fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#27AE60",
+        backgroundColor: "#35D8DB",
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
-        shadowColor: '#27AE60',
+        shadowColor: '#35D8DB',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.4,
         shadowRadius: 8,
@@ -155,8 +155,8 @@ const style = StyleSheet.create({
         minWidth: "50%",
         alignItems: "center",
         borderWidth: 2,
-        borderColor: "#27AE60",
-        shadowColor: '#27AE60',
+        borderColor: "#35D8DB",
+        shadowColor: '#35D8DB',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -172,7 +172,7 @@ const style = StyleSheet.create({
     statValue: {
         fontSize: 26,
         fontWeight: "800",
-        color: "#27AE60",
+        color: "#35D8DB",
     },
     mainCard: {
         backgroundColor: "#1E293B",
@@ -181,8 +181,8 @@ const style = StyleSheet.create({
         paddingHorizontal: 20,
         marginBottom: 14,
         borderWidth: 2,
-        borderColor: "#27AE60",
-        shadowColor: '#27AE60',
+        borderColor: "#35D8DB",
+        shadowColor: '#35D8DB',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -202,7 +202,7 @@ const style = StyleSheet.create({
     totalValue: {
         fontSize: 48,
         fontWeight: "900",
-        color: "#27AE60",
+        color: "#35D8DB",
         marginBottom: 8,
     },
     unitLabel: {

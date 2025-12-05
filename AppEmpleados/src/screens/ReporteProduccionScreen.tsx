@@ -28,29 +28,29 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
         );
     }
 
-    const renderHeader = () => (
-        <View style={style.filterContainer}>
-            <View style={style.dateInputRow}>
-                <TextInput
-                    style={[style.input, style.inputHalf]}
-                    placeholder="DD/MM/YYYY"
-                    placeholderTextColor="#64748B"
-                    value={fechaInicio}
-                    onChangeText={setFechaInicio}
-                />
-                <TextInput
-                    style={[style.input, style.inputHalf]}
-                    placeholder="DD/MM/YYYY"
-                    placeholderTextColor="#64748B"
-                    value={fechaFin}
-                    onChangeText={setFechaFin}
-                />
-            </View>
-            <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                <Text style={style.btnBuscarText}>Cargar Producción</Text>
-            </TouchableOpacity>
-        </View>
-    );
+    // const renderHeader = () => (
+    //     <View style={style.filterContainer}>
+    //         <View style={style.dateInputRow}>
+    //             <TextInput
+    //                 style={[style.input, style.inputHalf]}
+    //                 placeholder="DD/MM/YYYY"
+    //                 placeholderTextColor="#64748B"
+    //                 value={fechaInicio}
+    //                 onChangeText={setFechaInicio}
+    //             />
+    //             <TextInput
+    //                 style={[style.input, style.inputHalf]}
+    //                 placeholder="DD/MM/YYYY"
+    //                 placeholderTextColor="#64748B"
+    //                 value={fechaFin}
+    //                 onChangeText={setFechaFin}
+    //             />
+    //         </View>
+    //         <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
+    //             <Text style={style.btnBuscarText}>Cargar Producción</Text>
+    //         </TouchableOpacity>
+    //     </View>
+    // );
 
     return (
         <View style={style.root}>
@@ -58,7 +58,7 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
                 style={style.content}
                 data={data || []}
                 keyExtractor={(item, index) => index.toString()}
-                ListHeaderComponent={renderHeader}
+                //ListHeaderComponent={renderHeader}
                 renderItem={({ item }) => (
                     <View style={style.card}>
                         <View style={style.cardTop}>
@@ -92,13 +92,13 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#0F172A",
+        backgroundColor: "#F4C2F3",
     },
     content: {
         flex: 1,
@@ -107,7 +107,7 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#1E293B",
+        backgroundColor: "#F4C2F0",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
@@ -122,13 +122,13 @@ const style = StyleSheet.create({
         flex: 1,
     },
     input: {
-        backgroundColor: "#0F172A",
+        backgroundColor: "#FBE9FB",
         borderRadius: 8,
         paddingHorizontal: 14,
         paddingVertical: 12,
         borderWidth: 2,
-        borderColor: "#475569",
-        color: "#E2E8F0",
+        borderColor: "#FBE9FB",
+        color: "#0000",
         fontSize: 13,
         fontWeight: "500",
     },
@@ -150,13 +150,13 @@ const style = StyleSheet.create({
         letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#FBE9FB",
         borderRadius: 12,
         padding: 14,
         marginBottom: 14,
         borderWidth: 1,
-        borderColor: "#334155",
-        shadowColor: '#000',
+        borderColor: "#FBE9FB",
+        shadowColor: '#FBE9FB',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 4,
@@ -171,7 +171,7 @@ const style = StyleSheet.create({
     empleadoName: {
         fontSize: 14,
         fontWeight: "700",
-        color: "#F1F5F9",
+        color: "#0000",
     },
     empleadoLastName: {
         fontSize: 12,
@@ -207,7 +207,7 @@ const style = StyleSheet.create({
     },
     infoBox: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#FBE9FB",
         borderRadius: 8,
         padding: 10,
         alignItems: "center",

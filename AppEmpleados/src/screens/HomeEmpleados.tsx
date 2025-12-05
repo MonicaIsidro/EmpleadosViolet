@@ -68,8 +68,8 @@ export const HomeEmpleados = () => {
             {/* Header Premium */}
             <View style={style.headerGradient}>
                 <View style={style.headerContent}>
-                    <Text style={style.headerTitle}>Empleados</Text>
-                    <Text style={style.headerSubtitle}>Gestión de personal</Text>
+                    <Text style={style.headerTitle}>Gestor de Empleados</Text>
+                    {/*<Text style={style.headerSubtitle}>Gestión de los emp</Text>*/}
                 </View>
             </View>
 
@@ -92,7 +92,7 @@ export const HomeEmpleados = () => {
                 </View>
 
                 {/* Area Filter */}
-                <View style={style.filterChips}>
+                {/* <View style={style.filterChips}>
                     <TouchableOpacity 
                         style={[style.chip, !selectedArea && style.chipActive]}
                         onPress={() => setSelectedArea(null)}
@@ -112,7 +112,7 @@ export const HomeEmpleados = () => {
                             </Text>
                         </TouchableOpacity>
                     ))}
-                </View>
+                </View> */}
             </View>
 
             {/* Stats Bar */}
@@ -126,11 +126,11 @@ export const HomeEmpleados = () => {
                     <Text style={style.statNumber}>{areas.length}</Text>
                     <Text style={style.statLabel}>Áreas</Text>
                 </View>
-                <View style={style.statDivider} />
+                {/* <View style={style.statDivider} />
                 <View style={style.statItem}>
                     <Text style={style.statNumber}>{empleados.length}</Text>
                     <Text style={style.statLabel}>Total</Text>
-                </View>
+                </View> */}
             </View>
 
             {/* List */}
@@ -140,7 +140,7 @@ export const HomeEmpleados = () => {
                 renderItem={({ item }) => <EmpleadoRow empleado={item} />}
                 onEndReached={LoadEmpleados}
                 onEndReachedThreshold={0.2}
-                scrollIndicatorInsets={{ right: 1 }}
+                scrollIndicatorInsets={{ right: 2 }}
                 ListEmptyComponent={
                     <View style={style.emptyState}>
                         <Text style={style.emptyStateIcon}>👥</Text>
@@ -167,15 +167,15 @@ export const HomeEmpleados = () => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: '#0F172A',
+        backgroundColor: '#F4B8FF',
     },
     headerGradient: {
-        backgroundColor: '#1E293B',
+        backgroundColor: '#F4B8FF',
         paddingTop: 28,
         paddingBottom: 24,
         paddingHorizontal: 20,
         borderBottomWidth: 2,
-        borderBottomColor: '#7C3AED',
+        borderBottomColor: '#16001A',
     },
     headerContent: {
         justifyContent: 'flex-start',
@@ -197,14 +197,14 @@ const style = StyleSheet.create({
         paddingHorizontal: 16,
         paddingTop: 16,
         paddingBottom: 12,
-        backgroundColor: '#1E293B',
+        backgroundColor: '#F4B8FF',
         borderBottomWidth: 1,
-        borderBottomColor: '#334155',
+        borderBottomColor: '#0000FF',
     },
     searchContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#0F172A',
+        backgroundColor: '#FBE6FF',
         borderRadius: 12,
         paddingHorizontal: 12,
         marginBottom: 12,
@@ -237,9 +237,9 @@ const style = StyleSheet.create({
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 20,
-        backgroundColor: '#334155',
+        backgroundColor: '#ED8AFF',
         borderWidth: 1,
-        borderColor: '#475569',
+        borderColor: '#3D0047',
     },
     chipActive: {
         backgroundColor: '#7C3AED',
@@ -248,7 +248,7 @@ const style = StyleSheet.create({
     chipText: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#94A3B8',
+        color: '#3D0047',
     },
     chipTextActive: {
         color: '#FFFFFF',
@@ -258,7 +258,7 @@ const style = StyleSheet.create({
         justifyContent: 'space-around',
         paddingVertical: 14,
         paddingHorizontal: 16,
-        backgroundColor: '#1E293B',
+        backgroundColor: '#00FFFF',
         borderBottomWidth: 1,
         borderBottomColor: '#334155',
     },
@@ -275,13 +275,13 @@ const style = StyleSheet.create({
     statLabel: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#94A3B8',
+        color: '#006affff',
         letterSpacing: 0.2,
     },
     statDivider: {
         width: 1,
         height: 40,
-        backgroundColor: '#334155',
+        backgroundColor: '#3e8fffff',
         marginHorizontal: 8,
     },
     empleadoRow: {
@@ -292,11 +292,11 @@ const style = StyleSheet.create({
         paddingVertical: 12,
         marginHorizontal: 8,
         marginVertical: 6,
-        backgroundColor: '#1E293B',
+        backgroundColor: '#FFFFFF',
         borderRadius: 12,
         borderLeftWidth: 4,
-        borderLeftColor: '#7C3AED',
-        shadowColor: '#7C3AED',
+        borderLeftColor: '#5E1B6C',
+        shadowColor: '#5E1B6C',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 8,
@@ -311,12 +311,12 @@ const style = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 10,
-        backgroundColor: '#7C3AED',
+        backgroundColor: '#5E1B6C',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 12,
         borderWidth: 2,
-        borderColor: '#A78BFA',
+        borderColor: '#5E1B6C',
     },
     avatarText: {
         fontSize: 14,
@@ -329,13 +329,13 @@ const style = StyleSheet.create({
     empleadoNombre: {
         fontSize: 15,
         fontWeight: '700',
-        color: '#E2E8F0',
+        color: '#000000ff',
         marginBottom: 4,
     },
     empleadoArea: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#A78BFA',
+        color: '#4000ffff',
         marginBottom: 2,
         textTransform: 'uppercase',
         letterSpacing: 0.3,
@@ -369,7 +369,7 @@ const style = StyleSheet.create({
     },
     emptyStateText: {
         fontSize: 14,
-        color: '#94A3B8',
+        color: '#056dffff',//OENDIENTE
         textAlign: 'center',
         paddingHorizontal: 32,
     },

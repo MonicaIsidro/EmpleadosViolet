@@ -24,7 +24,7 @@ export const EmpleadosCard = ({empleado}: Props) => {
                 <View
                     style={{
                         ...style.cardContainer,
-                        width: widthDimension * 0.42,
+                        width: widthDimension * 0.2,
                     }}
                 >
                     <View style={ style.colorBar } />
@@ -64,7 +64,8 @@ const style = StyleSheet.create({
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.08,
         shadowRadius: 8,
-        elevation: 3
+        elevation: 3,
+        
     },
     colorBar: {
         height: 4,
