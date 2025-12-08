@@ -13,12 +13,6 @@ export const HomeEmpleados = () => {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedArea, setSelectedArea] = useState<string | null>(null);
 
-    // Obtener áreas únicas para filtro
-    const areas = useMemo(() => {
-        const areasSet = new Set(empleados.map(e => e.area).filter(Boolean));
-        return Array.from(areasSet);
-    }, [empleados]);
-
     // Filtrar empleados por búsqueda y área
     const filteredEmpleados = useMemo(() => {
         return empleados.filter(empleado => {
@@ -69,50 +63,7 @@ export const HomeEmpleados = () => {
             <View style={style.headerGradient}>
                 <View style={style.headerContent}>
                     <Text style={style.headerTitle}>Gestor de Empleados</Text>
-                    {/*<Text style={style.headerSubtitle}>Gestión de los emp</Text>*/}
                 </View>
-            </View>
-
-            {/* Search & Filter Section */}
-            <View style={style.filterSection}>
-                <View style={style.searchContainer}>
-                    <Text style={style.searchIcon}>🔍</Text>
-                    <TextInput
-                        style={style.searchInput}
-                        placeholder="Buscar por nombre o ID..."
-                        placeholderTextColor="#9CA3AF"
-                        value={searchQuery}
-                        onChangeText={setSearchQuery}
-                    />
-                    {searchQuery !== "" && (
-                        <TouchableOpacity onPress={() => setSearchQuery("")}>
-                            <Text style={style.clearIcon}>✕</Text>
-                        </TouchableOpacity>
-                    )}
-                </View>
-
-                {/* Area Filter */}
-                {/* <View style={style.filterChips}>
-                    <TouchableOpacity 
-                        style={[style.chip, !selectedArea && style.chipActive]}
-                        onPress={() => setSelectedArea(null)}
-                    >
-                        <Text style={[style.chipText, !selectedArea && style.chipTextActive]}>
-                            Todos
-                        </Text>
-                    </TouchableOpacity>
-                    {areas.map(area => (
-                        <TouchableOpacity 
-                            key={area}
-                            style={[style.chip, selectedArea === area && style.chipActive]}
-                            onPress={() => setSelectedArea(area)}
-                        >
-                            <Text style={[style.chipText, selectedArea === area && style.chipTextActive]}>
-                                {area}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View> */}
             </View>
 
             {/* Stats Bar */}
@@ -121,30 +72,20 @@ export const HomeEmpleados = () => {
                     <Text style={style.statNumber}>{filteredEmpleados.length}</Text>
                     <Text style={style.statLabel}>Empleados</Text>
                 </View>
-                <View style={style.statDivider} />
-                <View style={style.statItem}>
-                    <Text style={style.statNumber}>{areas.length}</Text>
-                    <Text style={style.statLabel}>Áreas</Text>
-                </View>
-                {/* <View style={style.statDivider} />
-                <View style={style.statItem}>
-                    <Text style={style.statNumber}>{empleados.length}</Text>
-                    <Text style={style.statLabel}>Total</Text>
-                </View> */}
             </View>
 
-            {/* List */}
+            {/* List y Body */}
             <FlatList
                 data={filteredEmpleados}
                 keyExtractor={(empleado, index) => `${empleado.id_empleado}${index}`}
                 renderItem={({ item }) => <EmpleadoRow empleado={item} />}
                 onEndReached={LoadEmpleados}
-                onEndReachedThreshold={0.2}
+                //onEndReachedThreshold={0.2}
                 scrollIndicatorInsets={{ right: 2 }}
+                numColumns={2}//fue para las columnas
                 ListEmptyComponent={
                     <View style={style.emptyState}>
-                        <Text style={style.emptyStateIcon}>👥</Text>
-                        <Text style={style.emptyStateTitle}>No hay empleados</Text>
+                        <Text style={style.emptyStateTitle}>No hay registro de los empleados</Text>
                         <Text style={style.emptyStateText}>
                             {searchQuery ? "Intenta con otro término de búsqueda" : "Carga empleados para comenzar"}
                         </Text>
@@ -167,10 +108,10 @@ export const HomeEmpleados = () => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3',
     },
     headerGradient: {
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3',
         paddingTop: 28,
         paddingBottom: 24,
         paddingHorizontal: 20,
@@ -183,7 +124,7 @@ const style = StyleSheet.create({
     headerTitle: {
         fontSize: 34,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: '#143C0B',
         marginBottom: 4,
         letterSpacing: -0.5,
     },
@@ -192,35 +133,6 @@ const style = StyleSheet.create({
         color: '#A0AEC0',
         fontWeight: '500',
         letterSpacing: 0.2,
-    },
-    filterSection: {
-        paddingHorizontal: 16,
-        paddingTop: 16,
-        paddingBottom: 12,
-        backgroundColor: '#F4B8FF',
-        borderBottomWidth: 1,
-        borderBottomColor: '#0000FF',
-    },
-    searchContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: '#FBE6FF',
-        borderRadius: 12,
-        paddingHorizontal: 12,
-        marginBottom: 12,
-        borderWidth: 2,
-        borderColor: '#7C3AED',
-    },
-    searchIcon: {
-        fontSize: 16,
-        marginRight: 8,
-    },
-    searchInput: {
-        flex: 1,
-        paddingVertical: 12,
-        fontSize: 15,
-        color: '#E2E8F0',
-        fontWeight: '500',
     },
     clearIcon: {
         fontSize: 16,
@@ -239,7 +151,7 @@ const style = StyleSheet.create({
         borderRadius: 20,
         backgroundColor: '#ED8AFF',
         borderWidth: 1,
-        borderColor: '#3D0047',
+        borderColor: '#216313',
     },
     chipActive: {
         backgroundColor: '#7C3AED',
@@ -248,7 +160,7 @@ const style = StyleSheet.create({
     chipText: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#3D0047',
+        color: '#216313',
     },
     chipTextActive: {
         color: '#FFFFFF',
@@ -256,9 +168,9 @@ const style = StyleSheet.create({
     statsBar: {
         flexDirection: 'row',
         justifyContent: 'space-around',
-        paddingVertical: 14,
-        paddingHorizontal: 16,
-        backgroundColor: '#00FFFF',
+        paddingVertical: 10,
+        paddingHorizontal: 12,
+        backgroundColor: '#5EDB42',
         borderBottomWidth: 1,
         borderBottomColor: '#334155',
     },
@@ -269,13 +181,13 @@ const style = StyleSheet.create({
     statNumber: {
         fontSize: 20,
         fontWeight: '800',
-        color: '#7C3AED',
+        color: '#000000',
         marginBottom: 2,
     },
     statLabel: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#006affff',
+        color: '#000000',
         letterSpacing: 0.2,
     },
     statDivider: {
@@ -285,38 +197,38 @@ const style = StyleSheet.create({
         marginHorizontal: 8,
     },
     empleadoRow: {
-        flexDirection: 'row',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingVertical: 12,
-        marginHorizontal: 8,
-        marginVertical: 6,
+        paddingHorizontal: 35,
+        paddingVertical: 14,
+        marginHorizontal: 5,
+        marginVertical:  10,
         backgroundColor: '#FFFFFF',
         borderRadius: 12,
         borderLeftWidth: 4,
-        borderLeftColor: '#5E1B6C',
-        shadowColor: '#5E1B6C',
-        shadowOffset: { width: 0, height: 2 },
+        borderLeftColor: '#216313',
+        shadowColor: '#216313',
+        shadowOffset: { width: 4, height: 4 },
         shadowOpacity: 0.15,
         shadowRadius: 8,
         elevation: 5,
     },
     rowContent: {
         flex: 1,
-        flexDirection: 'row',
+        flexDirection: 'column',
         alignItems: 'center',
     },
     avatarContainer: {
         width: 44,
         height: 44,
         borderRadius: 10,
-        backgroundColor: '#5E1B6C',
+        backgroundColor: '#216313',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 12,
         borderWidth: 2,
-        borderColor: '#5E1B6C',
+        borderColor: '#216313',
     },
     avatarText: {
         fontSize: 14,
@@ -335,7 +247,7 @@ const style = StyleSheet.create({
     empleadoArea: {
         fontSize: 12,
         fontWeight: '600',
-        color: '#4000ffff',
+        color: '#216313',
         marginBottom: 2,
         textTransform: 'uppercase',
         letterSpacing: 0.3,
@@ -350,7 +262,7 @@ const style = StyleSheet.create({
     },
     arrowIcon: {
         fontSize: 24,
-        color: '#7C3AED',
+        color: '#216313',
     },
     emptyState: {
         alignItems: 'center',
@@ -364,12 +276,12 @@ const style = StyleSheet.create({
     emptyStateTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#E2E8F0',
+        color: '#143C0B',
         marginBottom: 8,
     },
     emptyStateText: {
         fontSize: 14,
-        color: '#056dffff',//OENDIENTE
+        color: '#143c0b',//OENDIENTE
         textAlign: 'center',
         paddingHorizontal: 32,
     },

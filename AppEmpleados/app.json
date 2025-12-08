@@ -1,23 +1,23 @@
 {
   "expo": {
-    "name": "App",
-    "slug": "App",
+    "name": "AppEmpleadosDSM44",
+    "slug": "AppDSM44",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/gratis.png",
+    "icon": "./assets/equipo.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#8AE576"
     },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/text.png",
+        "foregroundImage": "./assets/foquito.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,

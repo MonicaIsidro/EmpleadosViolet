@@ -6,7 +6,7 @@ import { ReporteAsistenciaScreen } from '../screens/ReporteAsistenciaScreen';
 import { NominaScreen } from '../screens/NominaScreen';
 //import { DiasTrabaladosScreen } from '../screens/DiasTrabaladosScreen';
 import { ReporteProduccionScreen } from '../screens/ReporteProduccionScreen';
-//import { HorasTrabajadasScreen } from '../screens/HorasTrabajadasScreen';
+import { HorasTrabajadasScreen } from '../screens/HorasTrabajadasScreen';
 import { UnidadesProducidasScreen } from '../screens/UnidadesProducidasScreen';
 import { CreateEmpleadoDto } from '../interfaces/empleadosInterface';
 import { HomeEmpleados } from '../screens/HomeEmpleados';
@@ -18,7 +18,7 @@ export type ReportesDrawerParams = {
     NominaScreen: { empleado: CreateEmpleadoDto };
     //DiasTrabaladosScreen: { empleado: CreateEmpleadoDto };
     ReporteProduccionScreen: { empleado: CreateEmpleadoDto };
-    //HorasTrabajadasScreen: { empleado: CreateEmpleadoDto };
+    HorasTrabajadasScreen: { empleado: CreateEmpleadoDto };
     UnidadesProducidasScreen: { empleado: CreateEmpleadoDto };
 };
 
@@ -32,27 +32,21 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                 headerStyle: {
                     backgroundColor: '#ffffffff',
                     borderBottomWidth: 2,
-                    borderBottomColor: '#7C3AED',
+                    borderBottomColor: '#8AE576',
                 },
-                headerTintColor: '#FFFFFF',
-                headerTitleStyle: {
-                    fontWeight: '800',
-                    fontSize: 17,
-                    letterSpacing: 0.3,
-                    color: '#ffff',
-                },
-                drawerActiveTintColor: '#7C3AED',
-                drawerInactiveTintColor: '#94A3B8',
-                drawerActiveBackgroundColor: '#ffff',
+                headerTintColor: '#0000',
+                drawerActiveTintColor: '#8AE576',
+                drawerInactiveTintColor: '#000000',
+                drawerActiveBackgroundColor: '#edfbea',
                 drawerLabelStyle: {
                     fontSize: 14,
                     fontWeight: '600',
                     letterSpacing: 0.2,
                 },
                 drawerStyle: {
-                    backgroundColor: '#641262',
+                    backgroundColor: '#EDFBEA',
                     borderRightWidth: 1,
-                    borderRightColor: '#334155',
+                    borderRightColor: '#000000',
                 },
                 drawerItemStyle: {
                     borderRadius: 10,
@@ -60,27 +54,22 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                     marginVertical: 6,
                     paddingVertical: 12,
                     borderLeftWidth: 3,
+                    backgroundColor: "#0000",
                     borderLeftColor: 'transparent',
                 },
+                
             }}
+
         >
             <Drawer.Screen
                 name="EmpleadosScreens"
                 component={EmpleadosScreens}
                 initialParams={{ empleado }}
-                options={{ 
-                    title: 'Detalles',
-                    drawerLabel: 'Detalles Empleado',
-                }}
             />
             <Drawer.Screen
                 name="ReporteAsistenciaScreen"
                 component={ReporteAsistenciaScreen}
                 initialParams={{ empleado }}
-                options={{ 
-                    title: 'Reporte Asistencia',
-                    drawerLabel: 'Reporte Asistencia',
-                }}
             />
             {/* <Drawer.Screen
                 name="AsistenciaEmpleadoScreen"
@@ -94,10 +83,7 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
             <Drawer.Screen
                 name="NominaScreen"
                 component={NominaScreen}
-                initialParams={{ empleado }}
-                options={{ 
-                    title: 'Nómina',
-                    drawerLabel: 'Nómina',
+                initialParams={{ empleado 
                 }}
             />
             {/* <Drawer.Screen
@@ -113,28 +99,16 @@ export const ReportesNavigator = ({ empleado }: { empleado: CreateEmpleadoDto })
                 name="ReporteProduccionScreen"
                 component={ReporteProduccionScreen}
                 initialParams={{ empleado }}
-                options={{ 
-                    title: 'Reporte Producción',
-                    drawerLabel: 'Reporte Producción',
-                }}
             />
-            {/* <Drawer.Screen
+            <Drawer.Screen
                 name="HorasTrabajadasScreen"
                 component={HorasTrabajadasScreen}
                 initialParams={{ empleado }}
-                options={{ 
-                    title: 'Horas Trabajadas',
-                    drawerLabel: 'Horas Trabajadas',
-                }}
-            /> */}
+            />  
             <Drawer.Screen
                 name="UnidadesProducidasScreen"
                 component={UnidadesProducidasScreen}
                 initialParams={{ empleado }}
-                options={{ 
-                    title: 'Unidades Producidas',
-                    drawerLabel: 'Unidades Producidas',
-                }}
             />
         </Drawer.Navigator>
     );

@@ -28,27 +28,7 @@ export const HorasTrabajadasScreen = ({ route }: Props) => {
                 </View>
             ) : (
                 <ScrollView style={style.content}>
-                    <View style={style.filterContainer}>
-                        <View style={style.dateInputRow}>
-                            <TextInput
-                                style={[style.input, style.inputHalf]}
-                                placeholder="DD/MM/YYYY"
-                                placeholderTextColor="#64748B"
-                                value={fechaInicio}
-                                onChangeText={setFechaInicio}
-                            />
-                            <TextInput
-                                style={[style.input, style.inputHalf]}
-                                placeholder="DD/MM/YYYY"
-                                placeholderTextColor="#64748B"
-                                value={fechaFin}
-                                onChangeText={setFechaFin}
-                            />
-                        </View>
-                        <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
-                            <Text style={style.btnBuscarText}>Consultar Horas</Text>
-                        </TouchableOpacity>
-                    </View>
+            
 
                     {data && Array.isArray(data) && data.length > 0 && (
                         <View style={style.dataContainer}>
@@ -70,16 +50,12 @@ export const HorasTrabajadasScreen = ({ route }: Props) => {
                                             <Text style={style.horasLabel}>hrs</Text>
                                         </View>
                                     </View>
-                                    <View style={style.cardDivider} />
                                     <View style={style.infoRow}>
                                         <View style={style.infoBox}>
                                             <Text style={style.infoLabel}>Fecha</Text>
                                             <Text style={style.infoValue}>{item.a_fecha}</Text>
                                         </View>
-                                        <View style={style.infoBox}>
-                                            <Text style={style.infoLabel}>Turno</Text>
-                                            <Text style={style.infoValue}>{item.a_turno}</Text>
-                                        </View>
+                                        
                                     </View>
                                 </View>
                             ))}
@@ -94,13 +70,13 @@ export const HorasTrabajadasScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#CCF4C3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#0F172A",
+        backgroundColor: "#CCF4C3",
     },
     content: {
         flex: 1,
@@ -160,14 +136,14 @@ const style = StyleSheet.create({
         justifyContent: "space-around",
     },
     statCard: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 16,
         minWidth: "50%",
         alignItems: "center",
         borderWidth: 2,
-        borderColor: "#F59E0B",
-        shadowColor: '#F59E0B',
+        borderColor: "#CCF4C3",
+        shadowColor: '#2E891A',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -183,17 +159,17 @@ const style = StyleSheet.create({
     statValue: {
         fontSize: 24,
         fontWeight: "800",
-        color: "#F59E0B",
+        color: "#2E891A",
     },
     card: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#EDFBEA",
         borderRadius: 12,
-        padding: 14,
-        marginBottom: 14,
+        padding: 10,
+        marginBottom: 12,
         borderWidth: 1,
-        borderColor: "#334155",
+        borderColor: "#EDFBEA",
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
+        shadowOffset: { width: 0, height: 7 },
         shadowOpacity: 0.15,
         shadowRadius: 4,
         elevation: 3,
@@ -207,16 +183,16 @@ const style = StyleSheet.create({
     empleadoName: {
         fontSize: 14,
         fontWeight: "700",
-        color: "#F1F5F9",
+        color: "#0000",
     },
     empleadoLastName: {
         fontSize: 12,
         fontWeight: "500",
-        color: "#94A3B8",
+        color: "#0000",
         marginTop: 2,
     },
     horasBadge: {
-        backgroundColor: "#F59E0B",
+        backgroundColor: "#2E891A",
         borderRadius: 10,
         paddingHorizontal: 14,
         paddingVertical: 8,
@@ -244,7 +220,7 @@ const style = StyleSheet.create({
     },
     infoBox: {
         flex: 1,
-        backgroundColor: "#0F172A",
+        backgroundColor: "#EDFBEA",
         borderRadius: 8,
         padding: 10,
         alignItems: "center",
@@ -257,8 +233,8 @@ const style = StyleSheet.create({
         marginBottom: 4,
     },
     infoValue: {
-        fontSize: 13,
-        fontWeight: "700",
-        color: "#F59E0B",
+        fontSize: 22,
+        fontWeight: "900",
+        color: "#2E891A",
     },
 });

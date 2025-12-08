@@ -54,16 +54,16 @@ export const NominaScreen = ({ route }: Props) => {
                         <View style={style.dataContainer}>
                             <View style={style.mainCard}>
                                 <View style={style.mainCardHeader}>
-                                    <Text style={style.mainCardTitle}>Resumen de Nómina</Text>
+                                    <Text style={style.mainCardTitle}>Resumen de Asistencia para Nómina</Text>
                                 </View>
                                 <View style={style.statsRow}>
-                                    <View style={[style.statBox, { borderLeftColor: "#3B82F6" }]}>
+                                    <View style={[style.statBox, { borderLeftColor: "#3CB021" }]}>
                                         <Text style={style.statBoxLabel}>Días Trabajados</Text>
-                                        <Text style={[style.statBoxValue, { color: "#3B82F6" }]}>{data.diasTrabajados}</Text>
+                                        <Text style={[style.statBoxValue, { color: "#3CB021" }]}>{data.diasTrabajados}</Text>
                                     </View>
-                                    <View style={[style.statBox, { borderLeftColor: "#F59E0B" }]}>
+                                    <View style={[style.statBox, { borderLeftColor: "#3CB021" }]}>
                                         <Text style={style.statBoxLabel}>Registros</Text>
-                                        <Text style={[style.statBoxValue, { color: "#F59E0B" }]}>{data.asistencias?.length || 0}</Text>
+                                        <Text style={[style.statBoxValue, { color: "#3CB021" }]}>{data.asistencias?.length || 0}</Text>
                                     </View>
                                 </View>
                                 <View style={style.divider} />
@@ -83,13 +83,13 @@ export const NominaScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     content: {
         flex: 1,
@@ -98,11 +98,11 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
-        borderColor: "#FBE9FB",
+        borderColor: "#CCF4C3",
     },
     dateInputRow: {
         flexDirection: "row",
@@ -113,18 +113,18 @@ const style = StyleSheet.create({
         flex: 1,
     },
     input: {
-        backgroundColor: "#FBE9FB",
+        backgroundColor: "#EDFBEA",
         borderRadius: 8,
         paddingHorizontal: 14,
         paddingVertical: 12,
         borderWidth: 2,
-        borderColor: "#FBE9FB",
+        borderColor: "#EDFBEA",
         color: "#0000",
         fontSize: 13,
         fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#DA70D6",
+        backgroundColor: "#3CB021",
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
@@ -144,13 +144,13 @@ const style = StyleSheet.create({
         marginBottom: 16,
     },
     mainCard: {
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 14,
         padding: 18,
         marginBottom: 12,
         borderWidth: 2,
-        borderColor: "#DA70D6",
-        shadowColor: '#DA70D6',
+        borderColor: "#071504",
+        shadowColor: '#071504',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -162,23 +162,23 @@ const style = StyleSheet.create({
     mainCardTitle: {
         fontSize: 18,
         fontWeight: "800",
-        color: "#FBE9FB",
+        color: "#071504",
     },
     statsRow: {
-        flexDirection: "row",
+        flexDirection: "column",
         gap: 12,
         marginBottom: 16,
     },
     statBox: {
         flex: 1,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 10,
         borderLeftWidth: 4,
         padding: 14,
     },
     statBoxLabel: {
         fontSize: 11,
-        color: "#FBE9FB",
+        color: "#071504",
         fontWeight: "600",
         marginBottom: 8,
         textTransform: "uppercase",
@@ -189,7 +189,7 @@ const style = StyleSheet.create({
     },
     divider: {
         height: 1,
-        backgroundColor: "#DA70D6",
+        backgroundColor: "#071504",
         marginVertical: 14,
     },
     totalSection: {
@@ -205,6 +205,6 @@ const style = StyleSheet.create({
     totalAmount: {
         fontSize: 32,
         fontWeight: "900",
-        color: "#DA70D6",
+        color: "#071504",
     },
 });

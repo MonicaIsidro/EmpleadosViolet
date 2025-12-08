@@ -28,7 +28,7 @@ export const UnidadesProducidasScreen = ({ route }: Props) => {
                 </View>
             ) : (
                 <ScrollView style={style.content}>
-                    <View style={style.filterContainer}>
+                    {/* <View style={style.filterContainer}>
                         <View style={style.dateInputRow}>
                             <TextInput
                                 style={[style.input, style.inputHalf]}
@@ -48,15 +48,16 @@ export const UnidadesProducidasScreen = ({ route }: Props) => {
                         <TouchableOpacity style={style.btnBuscar} onPress={handleLoadData}>
                             <Text style={style.btnBuscarText}>Consultar Producción</Text>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
 
                     {data && (
                         <View style={style.dataContainer}>
                             <View style={style.headerStats}>
-                                <View style={style.statCard}>
+                                {/* <View style={style.statCard}>
                                     <Text style={style.statLabel}>Total Items</Text>
                                     <Text style={style.statValue}>{data.total?.length || 0}</Text>
-                                </View>
+                                </View> */}
+                                <Text style={style.unitLabel}> Consulta de unidades de produccion </Text>
                             </View>
 
                             {data.total && data.total.length > 0 && (
@@ -83,7 +84,7 @@ export const UnidadesProducidasScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     containerLoading: {
         flex: 1,
@@ -98,7 +99,7 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#ffffff",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
@@ -113,22 +114,22 @@ const style = StyleSheet.create({
         flex: 1,
     },
     input: {
-        backgroundColor: "#0F172A",
+        backgroundColor: "#CCF4C3",
         borderRadius: 8,
         paddingHorizontal: 14,
         paddingVertical: 12,
         borderWidth: 2,
         borderColor: "#475569",
-        color: "#E2E8F0",
+        color: "#0000",
         fontSize: 13,
         fontWeight: "500",
     },
     btnBuscar: {
-        backgroundColor: "#35D8DB",
+        backgroundColor: "#143C0B",
         borderRadius: 10,
         paddingVertical: 13,
         alignItems: "center",
-        shadowColor: '#35D8DB',
+        shadowColor: '#143C0B',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.4,
         shadowRadius: 8,
@@ -149,7 +150,7 @@ const style = StyleSheet.create({
         justifyContent: "space-around",
     },
     statCard: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 18,
         minWidth: "50%",
@@ -175,14 +176,14 @@ const style = StyleSheet.create({
         color: "#35D8DB",
     },
     mainCard: {
-        backgroundColor: "#1E293B",
+        backgroundColor: "#CCF4C3",
         borderRadius: 14,
         paddingVertical: 24,
         paddingHorizontal: 20,
         marginBottom: 14,
         borderWidth: 2,
-        borderColor: "#35D8DB",
-        shadowColor: '#35D8DB',
+        borderColor: "#143C0B",
+        shadowColor: '#143C0Bs',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
@@ -192,21 +193,21 @@ const style = StyleSheet.create({
         alignItems: "center",
     },
     totalLabel: {
-        fontSize: 14,
-        color: "#94A3B8",
+        fontSize: 22,
+        color: "#143C0B",
         fontWeight: "600",
         marginBottom: 10,
         textTransform: "uppercase",
         letterSpacing: 1,
     },
     totalValue: {
-        fontSize: 48,
+        fontSize: 56,
         fontWeight: "900",
-        color: "#35D8DB",
+        color: "#143C0B",
         marginBottom: 8,
     },
     unitLabel: {
-        fontSize: 12,
+        fontSize: 22,
         color: "#64748B",
         fontWeight: "500",
         fontStyle: "italic",

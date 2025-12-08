@@ -66,7 +66,10 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
                                 <Text style={style.empleadoName}>{item.e_nombre}</Text>
                                 <Text style={style.empleadoLastName}>{item.e_apellido_p}</Text>
                             </View>
-                            <View style={[style.unidadBadge, { backgroundColor: typeof item.p_unidadesProducidas === 'string' ? parseInt(item.p_unidadesProducidas) > 100 ? '#27AE60' : '#F59E0B' : item.p_unidadesProducidas > 100 ? '#27AE60' : '#F59E0B' }]}>
+                            <View style={[style.unidadBadge, 
+                                { backgroundColor: 
+                                typeof item.p_unidadesProducidas === 'string' ? parseInt(item.p_unidadesProducidas) > 100 ? '#27AE60' : '#F59E0B' : item.p_unidadesProducidas > 100 ? '#27AE60' : '#F59E0B'
+                                 }]}>
                                 <Text style={style.unidadBadgeValue}>{item.p_unidadesProducidas}</Text>
                                 <Text style={style.unidadBadgeLabel}>unidades</Text>
                             </View>
@@ -92,13 +95,13 @@ export const ReporteProduccionScreen = ({ route }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     content: {
         flex: 1,
@@ -107,7 +110,7 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#F4C2F0",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
@@ -122,12 +125,12 @@ const style = StyleSheet.create({
         flex: 1,
     },
     input: {
-        backgroundColor: "#FBE9FB",
+        backgroundColor: "#CCF4C3",
         borderRadius: 8,
         paddingHorizontal: 14,
         paddingVertical: 12,
         borderWidth: 2,
-        borderColor: "#FBE9FB",
+        borderColor: "#FCCF4C",
         color: "#0000",
         fontSize: 13,
         fontWeight: "500",
@@ -150,20 +153,20 @@ const style = StyleSheet.create({
         letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "#FBE9FB",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 14,
         marginBottom: 14,
         borderWidth: 1,
-        borderColor: "#FBE9FB",
-        shadowColor: '#FBE9FB',
+        borderColor: "#CCF4C3",
+        shadowColor: '#CCF4C3',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 4,
         elevation: 3,
     },
     cardTop: {
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: 12,
@@ -193,7 +196,7 @@ const style = StyleSheet.create({
     unidadBadgeLabel: {
         fontSize: 10,
         fontWeight: "600",
-        color: "rgba(255,255,255,0.8)",
+        color: "#CCF4C3",
         marginTop: 2,
     },
     cardDivider: {
@@ -202,12 +205,12 @@ const style = StyleSheet.create({
         marginVertical: 12,
     },
     cardBottom: {
-        flexDirection: "row",
+        flexDirection: "column",
         gap: 12,
     },
     infoBox: {
         flex: 1,
-        backgroundColor: "#FBE9FB",
+        backgroundColor: "#EDFBEA",
         borderRadius: 8,
         padding: 10,
         alignItems: "center",
@@ -222,6 +225,6 @@ const style = StyleSheet.create({
     infoValue: {
         fontSize: 13,
         fontWeight: "700",
-        color: "#EC4899",
+        color: "#000000",
     },
 });

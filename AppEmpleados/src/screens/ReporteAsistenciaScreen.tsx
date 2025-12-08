@@ -23,7 +23,7 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
     if (isLoading) {
         return (
             <View style={style.containerLoading}>
-                <ActivityIndicator size={60} color="#7C3AED" />
+                <ActivityIndicator size={60} color="#216313" />
             </View>
         );
     }
@@ -75,16 +75,25 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
                 renderItem={({ item }) => (
                     <View style={style.card}>
                         <View style={style.cardHeader}>
-                            <Text style={style.empleadoName}>   👷‍♂️ {item.e_nombre} {item.e_apellido_p}</Text>
-                            <View style={[style.turnoBadge, { backgroundColor: item.a_turno === 'Matutino' ? '#3B82F6' : item.a_turno === 'Vespertino' ? '#F59E0B' : '#7C3AED' }]}>
-                                <Text style={style.turnoBadgeText}>{item.a_turno}</Text>
-                            </View>
+                            <Text style={style.empleadoName}> 
+                                {item.e_nombre} {item.e_apellido_p}
+                                <Text>               </Text>
+                                    <View style={[
+                                        style.turnoBadge, 
+                                        { backgroundColor: 
+                                            item.a_turno === 'Matutino' ? '#3B82F6' : item.a_turno === 'Vespertino' ? '#F59E0B' : '#49D629' 
+                                            }]}>
+                                        <Text style={style.turnoBadgeText}>{item.a_turno}</Text>
+                                
+                                    </View>
+                            </Text>
+                            
                         </View>
                         <View style={style.cardDivider} />
                         <View style={style.timeContainer}>
                             <View style={style.timeBlock}>
                                 <Text style={style.timeLabel}>Entrada</Text>
-                                <Text style={style.timeValue}>{item.a_horaEntrada}</Text>
+                                <Text style={style.timeValue}> {item.a_horaEntrada}</Text>
                             </View>
                             <View style={style.timeSeparator} />
                             <View style={style.timeBlock}>
@@ -102,13 +111,13 @@ export const ReporteAsistenciaScreen = ({ route, navigation }: Props) => {
 const style = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     containerLoading: {
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
     },
     content: {
         flex: 1,
@@ -117,11 +126,11 @@ const style = StyleSheet.create({
     },
     headerStats: {
         marginBottom: 18,
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "space-around",
     },
     statCard: {
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 18,
         minWidth: "45%",
@@ -148,14 +157,14 @@ const style = StyleSheet.create({
     },
     filterContainer: {
         marginBottom: 20,
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
         padding: 16,
         borderWidth: 1,
         borderColor: "#334155",
     },
     dateInputRow: {
-        flexDirection: "row",
+        flexDirection: "column",
         gap: 10,
         marginBottom: 12,
     },
@@ -191,13 +200,13 @@ const style = StyleSheet.create({
         letterSpacing: 0.5,
     },
     card: {
-        backgroundColor: "#F4C2F3",
+        backgroundColor: "#CCF4C3",
         borderRadius: 12,
-        padding: 16,
-        marginBottom: 14,
+        padding: 12,
+        marginBottom: 10,
         borderWidth: 1,
-        borderColor: "#BA55D3",
-        shadowColor: '#BA55D3',
+        borderColor: "#143C0B",
+        shadowColor: '#143C0B',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.15,
         shadowRadius: 4,
@@ -216,7 +225,7 @@ const style = StyleSheet.create({
         flex: 1,
     },
     turnoBadge: {
-        paddingHorizontal: 10,
+        paddingHorizontal: 15,
         paddingVertical: 5,
         borderRadius: 20,
     },
@@ -224,10 +233,11 @@ const style = StyleSheet.create({
         color: "white",
         fontSize: 11,
         fontWeight: "700",
+
     },
     cardDivider: {
         height: 1,
-        backgroundColor: "#BA55D3",
+        backgroundColor: "#216313",
         marginBottom: 12,
     },
     timeContainer: {
@@ -249,12 +259,12 @@ const style = StyleSheet.create({
     timeValue: {
         fontSize: 16,
         fontWeight: "800",
-        color: "#7C3AED",
+        color: "#216313",
     },
     timeSeparator: {
-        width: 2,
-        height: 40,
-        backgroundColor: "#BA55D3",
+        width: 190,
+        height: 3,
+        backgroundColor: "#000000",
         marginHorizontal: 12,
     },
 });

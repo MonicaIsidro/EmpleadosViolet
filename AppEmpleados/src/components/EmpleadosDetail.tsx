@@ -14,9 +14,9 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
         }
     };
 
-    const getStatusColor = (activo: boolean) => {
-        return activo ? '#10B981' : '#EF4444';
-    };
+    //const getStatusColor = (activo: boolean) => {
+        //return activo ? '#10B981' : '#EF4444';
+    // };
 
     const getStatusText = (activo: boolean) => {
         return activo ? 'Activo' : 'Inactivo';
@@ -26,28 +26,29 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
         <ScrollView style={styles.contenedor}>
             {/* Header Card Premium */}
             <View style={styles.headerCard}>
-                <View style={styles.avatarLarge}>
-                    <Text style={styles.avatarTextLarge}>
-                        {empleado.nombre[0]}{empleado.apellido_p[0]}
-                    </Text>
-                </View>
+                
                 <View style={styles.headerInfo}>
                     <Text style={styles.nombreCompleto}>
                         {empleado.nombre} {empleado.apellido_p}
                     </Text>
                     <View style={styles.areaTurnoRow}>
                         <View style={[styles.badge, styles.areaBadge]}>
-                            <Text style={styles.badgeText}>{empleado.area}</Text>
+                            <Text style={styles.badgeText}>
+                                {empleado.area}
+                            </Text>
                         </View>
                         <View style={[styles.badge, styles.turnoBadge]}>
-                            <Text style={styles.badgeText}>{empleado.turno}</Text>
+                            <Text style={styles.badgeText}>
+                                {empleado.turno}
+                            </Text>
                         </View>
-                    </View>
-                    <View style={[styles.statusBadge, { backgroundColor: getStatusColor(empleado.activo) + '20', borderColor: getStatusColor(empleado.activo) }]}>
-                        <View style={[styles.statusDot, { backgroundColor: getStatusColor(empleado.activo) }]} />
-                        <Text style={[styles.statusText, { color: getStatusColor(empleado.activo) }]}>
-                            {getStatusText(empleado.activo)}
-                        </Text>
+                        <View>
+                            <View style={styles.avatarLarge}>
+                                <Text style={styles.avatarTextLarge}>
+                                    {empleado.nombre[0]}{empleado.apellido_p[0]}
+                                </Text>
+                            </View>
+                        </View>    
                     </View>
                 </View>
             </View>
@@ -72,40 +73,34 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
 
                 <View style={styles.detallesFila}>
                     <View style={styles.detalle}>
-                        <Text style={styles.labelDetalle}>Apellido Paterno</Text>
+                        <Text style={styles.labelDetalle}>
+                            Apellido Paterno
+                                </Text>
                         <Text style={styles.valorDetalle}>{empleado.apellido_p || 'N/A'}</Text>
                     </View>
                     <View style={styles.detalle}>
-                        <Text style={styles.labelDetalle}>Apellido Materno</Text>
-                        <Text style={styles.valorDetalle}>{empleado.apellido_m || 'N/A'}</Text>
+                        <Text style={styles.labelDetalle}>
+                            Apellido Materno
+                                </Text>
+                        <Text style={styles.valorDetalle}>
+                            {empleado.apellido_m || 'N/A'}
+                                </Text>
                     </View>
                 </View>
-            </View>
-
-            {/* Información Laboral */}
-            <View style={styles.seccion}>
-                <View style={styles.seccionHeader}>
-                   
-                    <Text style={styles.tituloSeccion}>Información Laboral</Text>
-                </View>
-
-                <View style={styles.detallesFila}>
-                    <View style={styles.detalle}>
-                        <Text style={styles.labelDetalle}>Área</Text>
-                        <Text style={styles.valorDetalle}>{empleado.area}</Text>
-                    </View>
-                    <View style={styles.detalle}>
-                        <Text style={styles.labelDetalle}>Turno</Text>
-                        <Text style={styles.valorDetalle}>{empleado.turno}</Text>
-                    </View>
-                </View>
-
+                <Text>    ---------------------------------------------------------   </Text>
+                <Text >                 </Text>         
+                
                 <View style={styles.detallesFilaCompleta}>
-                    <Text style={styles.labelDetalle}>Salario Diario</Text>
+                    <Text style={styles.labelDetalle}>
+                        Salario Diario
+                        </Text>
+
                     <Text style={[styles.valorDetalle, styles.salarioDestacado]}>
                         ${empleado.salarioDiario}
-                    </Text>
+                        </Text>
                 </View>
+
+
             </View>
 
             {/* Acciones */}
@@ -122,29 +117,29 @@ export const EmpleadosDetail = ({ empleado, navigation }: Props) => {
 const styles = StyleSheet.create({
     contenedor: {
         flex: 1,
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3',
         paddingVertical: 0,
     },
     headerCard: {
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3',
         paddingVertical: 28,
         paddingHorizontal: 20,
         flexDirection: 'row',
         alignItems: 'center',
         borderBottomWidth: 2,
-        borderBottomColor: '#F4B8FF',
+        borderBottomColor: '#CCF4C3',
     },
     avatarLarge: {
-        width: 80,
-        height: 80,
+        width: 150,
+        height: 150,
         borderRadius: 16,
-        backgroundColor: '#3D0047',
+        backgroundColor: '#143C0B',
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: 16,
+        marginRight: 10,
         borderWidth: 3,
-        borderColor: '#3D0047',
-        shadowColor: '#3D0047',
+        borderColor: '#143c0b',
+        shadowColor: '#143c0b',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 12,
@@ -161,8 +156,14 @@ const styles = StyleSheet.create({
     nombreCompleto: {
         fontSize: 20,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: '#0000',
         marginBottom: 10,
+        marginLeft: 90,
+        letterSpacing: 0.3,
+        alignContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textTransform: 'uppercase',
     },
     areaTurnoRow: {
         flexDirection: 'row',
@@ -170,15 +171,23 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     badge: {
+        justifyContent: "space-between",
+        alignContent: "space-between",
+        marginRight: 15,
         paddingHorizontal: 10,
         paddingVertical: 6,
         borderRadius: 20,
     },
     areaBadge: {
-        backgroundColor: '#3D0047',
+        backgroundColor: '#143C0B',
+        textTransform: 'uppercase',
+        alignContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     turnoBadge: {
-        backgroundColor: '#A78BFA',
+        backgroundColor: '#49D629',
+        justifyContent: 'center',
     },
     badgeText: {
         fontSize: 11,
@@ -215,8 +224,8 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 18,
         borderLeftWidth: 4,
-        borderLeftColor: '#3D0047',
-        shadowColor: '#7C3AED',
+        borderLeftColor: '#143C0B',
+        shadowColor: '#49D629',
         shadowOffset: { width: 0, height: 2 },
         shadowOpacity: 0.1,
         shadowRadius: 8,
@@ -247,7 +256,7 @@ const styles = StyleSheet.create({
     },
     detalle: {
         flex: 1,
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3e',
         borderRadius: 10,
         paddingHorizontal: 12,
         paddingVertical: 12,
@@ -255,18 +264,18 @@ const styles = StyleSheet.create({
         borderColor: '#334155',
     },
     detallesFilaCompleta: {
-        backgroundColor: '#F4B8FF',
+        backgroundColor: '#CCF4C3',
         borderRadius: 10,
         paddingHorizontal: 12,
         paddingVertical: 12,
         borderWidth: 1,
-        borderColor: '#F4B8FF',
+        borderColor: '#CCF4C3',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
     },
     labelDetalle: {
-        fontSize: 11,
+        fontSize: 15,
         fontWeight: '600',
         color: '#00000',
         marginBottom: 6,
@@ -276,7 +285,7 @@ const styles = StyleSheet.create({
     valorDetalle: {
         fontSize: 14,
         fontWeight: '700',
-        color: '#7C3AED',
+        color: '#216313',
     },
     salarioDestacado: {
         fontSize: 16,
@@ -287,14 +296,14 @@ const styles = StyleSheet.create({
         gap: 12,
     },
     btnAccion: {
-        backgroundColor: '#7C3AED',
+        backgroundColor: '#49D629',
         borderRadius: 12,
         paddingVertical: 16,
         paddingHorizontal: 16,
         flexDirection: 'row',
         justifyContent: 'center',
         alignItems: 'center',
-        shadowColor: '#7C3AED',
+        shadowColor: '#49D629',
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 12,

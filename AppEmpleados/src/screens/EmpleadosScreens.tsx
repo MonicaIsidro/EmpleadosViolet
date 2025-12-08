@@ -28,12 +28,12 @@ export const EmpleadosScreens = ({ route, navigation }: Props) => {
 const styles = StyleSheet.create({
     root: {
         flex: 1,
-        backgroundColor: '#0F172A',
+        backgroundColor: '#143C0B',
     },
     containerLoading: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#0F172A',
+        backgroundColor: '#143C0B',
     },
 });
